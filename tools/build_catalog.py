@@ -11,8 +11,11 @@ Writes:
   site/api/skus.json          ONLY sellable SKUs -> price in cents (server refuses anything else)
   source/product-sheet-with-status.xlsx   the client's sheet with Status / Photo / Evidence columns
 
-Rule: a design/fit/colour is sellable only if image-audit.json lists a photo for it.
-Everything else stays in the data but is marked Inactive and hidden from the shop.
+Rule: a DESIGN is active only if image-audit.json lists at least one verified photo of it.
+An active design is sold in every fit/colour/size the sheet lists (23 fit/colour combos).
+Each option records whether its own colour is photographed ("exact") or whether the shop
+shows the design's verified photo of another colour, clearly labelled as such.
+Designs with no verified photo stay Inactive and hidden.
 """
 import json
 from collections import OrderedDict
@@ -57,6 +60,12 @@ def main():
     green = PatternFill("solid", fgColor="D9F2D0")
     grey = PatternFill("solid", fgColor="EEEEEE")
 
+    active_designs = {k[0] for k in verified}
+    design_photos = OrderedDict()
+    for (dc, lc, cc), m in verified.items():
+        for p in m["photos"]:
+            design_photos.setdefault(dc, OrderedDict()).setdefault(p, (lc, cc))
+
     for r in range(2, ws.max_row + 1):
         title, desc, cat, sku, option, tags, size, gsm, price = [ws.cell(r, c).value for c in range(1, 10)]
         if not sku:
@@ -71,21 +80,25 @@ def main():
 
         d = designs.setdefault(design_code, {
             "code": design_code, "name": ref[design_code]["name"], "subject": ref[design_code]["subject"],
-            "active": False, "options": OrderedDict()})
+            "active": design_code in active_designs, "options": OrderedDict()})
         l = lines.setdefault(line_code, {"code": line_code, "name": LINE_NAMES[line_code], "gsm": gsm, "price": cents, "colours": OrderedDict()})
         l["colours"][colour_code] = colour_name
 
-        if m:
-            used_keys.add(key)
-            d["active"] = True
+        if d["active"]:
+            if m:
+                used_keys.add(key)
             opt = d["options"].setdefault(f"{line_code}-{colour_code}", {
                 "line": line_code, "colour": colour_code, "colourName": colour_name,
-                "images": [f"img/products/fb{p:03d}.jpg" for p in m["photos"]], "sizes": []})
+                "images": [f"img/products/fb{p:03d}.jpg" for p in m["photos"]] if m else [], "sizes": []})
             opt["sizes"].append(size)
             skus[sku] = cents
             ws.cell(r, col_status, "Active").fill = green
-            ws.cell(r, col_photo, ", ".join(f"#{p}" for p in m["photos"]))
-            ws.cell(r, col_ev, m["colour_evidence"])
+            if m:
+                ws.cell(r, col_photo, "Exact colour: " + ", ".join(f"#{p}" for p in m["photos"]))
+                ws.cell(r, col_ev, m["colour_evidence"])
+            else:
+                first = next(iter(design_photos[design_code].items()))
+                ws.cell(r, col_photo, f"Design photo #{first[0]} (shows {LINE_NAMES[first[1][0]]} {first[1][1]}); this colour not photographed")
         else:
             ws.cell(r, col_status, "Inactive - no verified photo").fill = grey
 
@@ -101,8 +114,12 @@ def main():
             opts.append(o)
         line_rank = list(LINE_NAMES)
         opts.sort(key=lambda o: (line_rank.index(o["line"]), o["colour"]))
+        photos = []
+        for p, (lc, cc) in design_photos.get(d["code"], {}).items():
+            photos.append({"src": f"img/products/fb{p:03d}.jpg", "line": lc, "colour": cc,
+                           "colourName": lines[lc]["colours"][cc]})
         out_designs.append({"code": d["code"], "name": d["name"], "subject": d["subject"],
-                            "active": d["active"], "options": opts})
+                            "active": d["active"], "photos": photos, "options": opts})
 
     out_lines = [{"code": c, "name": l["name"], "gsm": l["gsm"], "price": l["price"]}
                  for c, l in ((c, lines[c]) for c in LINE_NAMES if c in lines)]
@@ -115,16 +132,16 @@ def main():
     if "Shop Status" in wb.sheetnames:
         del wb["Shop Status"]
     s = wb.create_sheet("Shop Status", 0)
-    s.append(["Design", "Design code", "Shop status", "Sellable fit / colour", "Photos"])
+    s.append(["Design", "Design code", "Shop status", "Photographed fit / colour (exact)", "Photos", "Sellable fit/colour combos"])
     for c in s[1]:
         c.font = Font(bold=True)
     for d in out_designs:
-        combos = "; ".join(f"{LINE_NAMES[o['line']]} {o['colourName']}" for o in d["options"])
-        photos = ", ".join(sorted({p.split('fb')[1].split('.')[0].lstrip('0') for o in d["options"] for p in o["images"]}, key=int))
-        row = [d["name"], d["code"], "Active" if d["active"] else "Inactive - no verified photo", combos, photos]
+        combos = "; ".join(f"{LINE_NAMES[o['line']]} {o['colourName']}" for o in d["options"] if o["images"])
+        photos = ", ".join(ph["src"].split("fb")[1].split(".")[0].lstrip("0") for ph in d["photos"])
+        row = [d["name"], d["code"], "Active" if d["active"] else "Inactive - no verified photo", combos, photos, len(d["options"])]
         s.append(row)
         s.cell(s.max_row, 3).fill = green if d["active"] else grey
-    for col, w in zip("ABCDE", (24, 12, 30, 60, 20)):
+    for col, w in zip("ABCDEF", (24, 12, 30, 60, 20, 14)):
         s.column_dimensions[col].width = w
     wb.save(ROOT / "source/product-sheet-with-status.xlsx")
 
