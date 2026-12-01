@@ -249,6 +249,8 @@
     catch (e) { $("grid").innerHTML = `<p class="err">The shop could not load. Please refresh, or WhatsApp us on 063 147 8128.</p>`; return; }
     catalog.lines.forEach((l) => (lines[l.code] = l));
     try { const s = await (await fetch("api/checkout.php?settings=1")).json(); if (s && typeof s.deliveryFee === "number") settings = s; } catch (e) {}
+    const wantFit = new URLSearchParams(location.search).get("fit");
+    if (wantFit && lines[wantFit]) fit = wantFit;
     renderFitTiles(); renderNav(); renderGrid(); renderFacebook();
     $("search").oninput = renderGrid;
     $("addBtn").onclick = add;
