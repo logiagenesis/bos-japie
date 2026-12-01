@@ -530,3 +530,15 @@ main{overflow-x:clip}
   background:url(../img/brand/logo-mark-bw.webp) center/contain no-repeat;opacity:.07;transform:rotate(-7deg);pointer-events:none}
 @media (min-width:900px){.hero-copy::before{width:470px;left:-247px;top:-166px;opacity:.1}}
 @media print{.hero-copy::before{display:none}}
+/* Hero: the text block sits low so the buttons end exactly where the T-shirt picture ends (above its caption) */
+@media (min-width:700px){
+  .hero-img{align-self:end}
+  .hero-copy{align-self:end;margin-bottom:calc(2.55rem + 1px)}
+}
+/* desktop: logo mark stays where it was, tied to the hero instead of the moving text block */
+@media (min-width:900px){
+  .hero{position:relative}
+  .hero-copy::before{display:none}
+  .hero::before{content:"";position:absolute;z-index:-1;width:470px;aspect-ratio:1;left:calc(var(--pad) - 247px);top:2px;
+    background:url(../img/brand/logo-mark-bw.webp) center/contain no-repeat;opacity:.1;transform:rotate(-7deg);pointer-events:none}
+}
