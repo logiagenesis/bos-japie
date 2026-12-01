@@ -371,7 +371,8 @@ h3{font-family:var(--serif);font-weight:400;letter-spacing:0}
 /* header: nav left, mark centred, cart right */
 .top{display:grid;grid-template-columns:1fr auto 1fr;padding:.5rem var(--pad);background:rgba(243,239,231,.94)}
 .top .brand{grid-column:2;margin:0;gap:.6rem}
-.top .brand img{width:38px}
+.top .brand img{width:76px}
+@media (max-width:699px){.top .brand img{width:56px}}
 .brand span{font:400 1.45rem/1 var(--display);letter-spacing:.01em}
 .top-end{grid-column:3;justify-self:end}
 .top-link,.top .cart-btn{width:auto;height:auto;min-height:44px;display:inline-flex;align-items:center;gap:.25rem;padding:0;border:0;border-radius:0;background:none;
