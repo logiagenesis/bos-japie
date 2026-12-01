@@ -3,48 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bos-Japie | Wildlife T-shirts · Die Bos Roep!</title>
-<meta name="description" content="Original South African wildlife T-shirts for men, ladies and kids. Printed to order in Pretoria and couriered nationwide.">
-<link rel="icon" href="img/brand/logo.png">
+<title>Bos-Japie | Die Bos Roep!</title>
+<meta name="description" content="Original South African wildlife T-shirts. Printed to order in Pretoria and couriered to your door.">
+<link rel="icon" href="img/brand/logo-sm.png">
+<link rel="preload" href="assets/fonts/permanent-marker.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<div class="announce">Printed to order in Pretoria · Nationwide courier · WhatsApp <a href="https://wa.me/27631478128">063 147 8128</a></div>
 <header class="top">
-  <a class="brand" href="./"><img src="img/brand/logo.png" alt="Bos-Japie"><span>Bos-Japie</span></a>
+  <a class="brand" href="./" aria-label="Bos-Japie home">
+    <img src="img/brand/logo-light-sm.png" alt="" width="52" height="50">
+    <span class="word">Bos-Japie</span>
+  </a>
   <nav class="fits" id="fitNav" aria-label="Shop by fit"></nav>
-  <button class="cart-btn" id="cartBtn" aria-label="Open cart">Cart <span id="cartCount">0</span></button>
+  <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM5.2 4l.6 3H21l-2.2 8.2a2 2 0 0 1-1.9 1.5H8.3a2 2 0 0 1-2-1.6L3.6 2H1V0h4.2Z"/></svg>
+    <span id="cartCount">0</span>
+  </button>
 </header>
 
 <section class="hero">
-  <div class="hero-text">
-    <p class="kicker">Die Bos Roep!</p>
-    <h1>Wildlife you can wear.</h1>
-    <p class="lede">Hand-drawn South African animals on soft cotton tees. Every shirt is printed to order and couriered to your door.</p>
-    <a class="btn btn-dark" href="#shop">Shop the collection</a>
+  <svg class="scene" viewBox="0 0 1600 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2a1a10"/><stop offset=".45" stop-color="#8a3e16"/><stop offset=".8" stop-color="#e08a2c"/><stop offset="1" stop-color="#f6c15a"/>
+      </linearGradient>
+      <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff1c2"/><stop offset=".55" stop-color="#ffd36b"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1600" height="760" fill="url(#sky)"/>
+    <circle cx="1060" cy="560" r="240" fill="url(#sun)"/>
+    <circle cx="1060" cy="560" r="110" fill="#ffe7a3"/>
+    <path d="M0 600 Q200 560 420 590 T820 575 T1240 585 T1600 570 V760 H0Z" fill="#3a2414" opacity=".55"/>
+    <path d="M0 640 Q260 610 520 636 T1040 622 T1600 640 V760 H0Z" fill="#1d130b"/>
+    <g fill="#140d07">
+      <rect x="1288" y="430" width="14" height="230" rx="5"/>
+      <path d="M1294 470 L1220 400 L1228 394 L1296 452Z"/><path d="M1298 455 L1380 392 L1386 400 L1302 470Z"/>
+      <ellipse cx="1300" cy="380" rx="210" ry="34"/><ellipse cx="1210" cy="368" rx="90" ry="22"/><ellipse cx="1405" cy="372" rx="95" ry="20"/>
+      <ellipse cx="1300" cy="354" rx="150" ry="20"/>
+    </g>
+  </svg>
+  <div class="hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow">Die Bos Roep!</p>
+      <h1>The bush is calling.<br>Go wear the wild.</h1>
+      <p class="lede">Original South African wildlife designs, printed to order and couriered to your door.</p>
+      <div class="cta">
+        <a class="btn btn-gold" href="#shop">Shop the herd</a>
+        <a class="btn btn-ghost" href="https://wa.me/27631478128?text=Hi%20Bos-Japie%2C%20I%27d%20like%20a%20custom%20design">Design your own</a>
+      </div>
+    </div>
+    <div class="hero-tees" aria-hidden="true">
+      <img class="t1" src="img/brand/hero-297.webp" alt="">
+      <img class="t2" src="img/brand/hero-279.webp" alt="">
+      <img class="t3" src="img/brand/hero-275.webp" alt="">
+    </div>
   </div>
-  <div class="hero-img" id="heroImg"></div>
+</section>
+
+<section class="story">
+  <img src="img/brand/logo-sm.png" alt="" width="90" height="87">
+  <p>Born from a deep love for the African bushveld, our T-shirts are more than just fabric and thread. They are stories woven from the golden grasslands, the roar of a distant lion, and the whisper of the wind through ancient trees.</p>
 </section>
 
 <section id="shop" class="shop">
   <div class="shop-head">
-    <h2 id="shopTitle">All designs</h2>
-    <input id="search" type="search" placeholder="Search: Renoster, rhino, Leeu…" aria-label="Search designs">
+    <div>
+      <p class="eyebrow dark">Kies jou dier</p>
+      <h2 id="shopTitle">All designs</h2>
+    </div>
+    <label class="search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/></svg><input id="search" type="search" placeholder="Search: Renoster, rhino…" aria-label="Search designs"></label>
   </div>
   <div id="grid" class="grid" aria-live="polite"></div>
 </section>
 
 <section class="usp">
   <div><strong>Original artwork</strong><span>Every animal is drawn for Bos-Japie.</span></div>
-  <div><strong>Printed to order</strong><span>Your shirt is made when you order it.</span></div>
-  <div><strong>Secure card payment</strong><span>Paid on Yoco's secure page.</span></div>
-  <div><strong>Custom &amp; bulk</strong><span><a href="https://wa.me/27631478128">WhatsApp us</a> for team or event shirts.</span></div>
+  <div><strong>Printed to order</strong><span>Made for you in Pretoria.</span></div>
+  <div><strong>Nationwide courier</strong><span>Delivered to your door.</span></div>
+  <div><strong>Custom &amp; bulk</strong><span><a href="https://wa.me/27631478128">WhatsApp 063 147 8128</a></span></div>
 </section>
 
 <footer class="foot">
-  <img src="img/brand/logo.png" alt="" class="foot-logo">
-  <p>Bos-Japie · Pretoria · <a href="mailto:info@bos-japie.co.za">info@bos-japie.co.za</a> · <a href="https://wa.me/27631478128">063 147 8128</a> · <a href="https://www.facebook.com/bosjapie">Facebook</a></p>
-  <p><a href="terms.html">Terms, delivery &amp; returns</a> · <a href="privacy.html">Privacy</a></p>
+  <img src="img/brand/logo-light-sm.png" alt="" width="64" height="62">
+  <p class="word">Bos-Japie</p>
+  <p>Pretoria · <a href="mailto:info@bos-japie.co.za">info@bos-japie.co.za</a> · <a href="https://wa.me/27631478128">063 147 8128</a> · <a href="https://www.facebook.com/bosjapie">Facebook</a></p>
+  <p class="small"><a href="terms.html">Terms, delivery &amp; returns</a> · <a href="privacy.html">Privacy</a></p>
 </footer>
 
 <dialog id="productDlg" class="dlg">
@@ -55,7 +98,7 @@
       <div class="pd-thumbs" id="pThumbs"></div>
     </div>
     <div class="pd-info">
-      <p class="kicker" id="pSubject"></p>
+      <p class="eyebrow dark" id="pSubject"></p>
       <h2 id="pName"></h2>
       <p class="price" id="pPrice"></p>
       <div class="opt"><span class="opt-label">Fit</span><div class="chips" id="pFit"></div></div>

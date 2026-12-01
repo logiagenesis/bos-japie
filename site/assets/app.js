@@ -20,6 +20,7 @@
 
   const active = () => catalog.designs.filter((d) => d.active);
   const optsFor = (d, f) => d.options.filter((o) => f === "ALL" || o.line === f);
+  const sm = (src) => src.replace(/\.jpg$/, "-sm.jpg");
   const article = (w) => (/^[aeiou]/i.test(w) ? "an" : "a");
 
   function renderNav() {
@@ -38,10 +39,10 @@
       const o = optsFor(d, fit);
       const minP = Math.min(...o.map((x) => lines[x.line].price));
       const cols = [...new Set(o.map((x) => x.colour))];
-      return `<button class="card" data-c="${d.code}"><div class="ph"><img loading="lazy" src="${esc(o[0].images[0])}" alt="${esc(d.name)} T-shirt"></div>
-        <h3>${esc(d.name)}</h3><p class="sub">${esc(d.subject)}</p>
+      return `<button class="card" data-c="${d.code}"><div class="ph"><img loading="lazy" width="520" height="520" src="${esc(sm(o[0].images[0]))}" alt="${esc(d.name)} T-shirt"></div>
+        <div class="body"><h3>${esc(d.name)}</h3><p class="sub">${esc(d.subject)}</p>
         <div class="meta"><span class="pr">${o.length > 1 && new Set(o.map((x) => lines[x.line].price)).size > 1 ? "from " : ""}${R(minP)}</span>
-        <span class="dots">${cols.map((c) => `<i class="dot" style="background:${SWATCH[c] || "#ccc"}"></i>`).join("")}</span></div></button>`;
+        <span class="dots">${cols.map((c) => `<i class="dot" style="background:${SWATCH[c] || "#ccc"}"></i>`).join("")}</span></div></div></button>`;
     }).join("");
     $("grid").querySelectorAll(".card").forEach((b) => (b.onclick = () => open(b.dataset.c)));
   }
@@ -57,7 +58,7 @@
     const main = $("pMain");
     const set = (src) => { main.innerHTML = `<img src="${esc(src)}" alt="${esc(cur.name)} ${esc(o.colourName)} T-shirt">`; };
     set(o.images[0]);
-    $("pThumbs").innerHTML = o.images.length > 1 ? o.images.map((s, i) => `<button class="${i ? "" : "on"}" data-s="${esc(s)}"><img src="${esc(s)}" alt=""></button>`).join("") : "";
+    $("pThumbs").innerHTML = o.images.length > 1 ? o.images.map((s, i) => `<button class="${i ? "" : "on"}" data-s="${esc(s)}"><img src="${esc(sm(s))}" alt=""></button>`).join("") : "";
     $("pThumbs").querySelectorAll("button").forEach((b) => (b.onclick = () => { set(b.dataset.s); $("pThumbs").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); }));
   }
 
@@ -95,7 +96,7 @@
     const sku = `${o.colour}-${cur.code}-${o.line}-${sel.size.replace("/", "-")}`;
     const cart = loadCart(); const f = cart.find((l) => l.sku === sku);
     if (f) f.qty = Math.min(50, f.qty + qty);
-    else cart.push({ sku, qty, name: cur.name, detail: `${L.name} · ${o.colourName} · ${sel.size}`, price: L.price, img: o.images[0] });
+    else cart.push({ sku, qty, name: cur.name, detail: `${L.name} · ${o.colourName} · ${sel.size}`, price: L.price, img: sm(o.images[0]) });
     saveCart(cart); $("productDlg").close(); openCart();
   }
 
@@ -131,12 +132,6 @@
     catch (e) { $("grid").innerHTML = `<p class="err">The shop could not load. Please refresh, or WhatsApp us on 063 147 8128.</p>`; return; }
     catalog.lines.forEach((l) => (lines[l.code] = l));
     try { const s = await (await fetch("api/checkout.php?settings=1")).json(); if (s && typeof s.deliveryFee === "number") settings = s; } catch (e) {}
-    // Hero: a verified product photo (Renoster, Unisex Olive, photo #252) if it is active.
-    const reno = catalog.designs.find((d) => d.code === "RENO" && d.active);
-    const heroSrc = reno && reno.options.flatMap((o) => o.images).find((s) => s.endsWith("fb252.jpg"));
-    const first = active()[0];
-    const src = heroSrc || (first && first.options[0].images[0]);
-    if (src) $("heroImg").innerHTML = `<img src="${esc(src)}" alt="Bos-Japie T-shirt">`;
     renderNav(); renderGrid();
     $("search").oninput = renderGrid;
     $("addBtn").onclick = add;
