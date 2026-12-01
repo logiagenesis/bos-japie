@@ -13,6 +13,7 @@
     ["search", "globe", "Search engines and Google", "Google visibility, sitemap and Shopping feed"],
     ["activity", "clock", "Activity log", "Who changed what, and when"],
     ["account", "lock", "Your account", "Change your password"],
+    ["system", "check", "System check", "Is this hosting set up correctly for the shop?"],
   ];
   const owner = () => A.S.user.role === "owner";
 
@@ -29,7 +30,7 @@
     if (!s) { A.go("#/settings"); return; }
     v.innerHTML = `<div class="page narrow"><div class="ph"><button class="back" onclick="location.hash='#/settings'">${icon("back")}</button><h1>${s[2]}</h1></div><div id="body"></div></div>`;
     const body = $("#body", v);
-    ({ general, fits, shipping, payments, notifications, users, import: importExport, search, activity, account })[sec](body);
+    ({ general, fits, shipping, payments, notifications, users, import: importExport, search, activity, account, system })[sec](body);
   };
 
   // ---------- simple settings forms (owner only) ----------
@@ -104,6 +105,18 @@
       <div class="field"><label>New password</label><input class="in" type="password" name="password" required minlength="10" autocomplete="new-password"><span class="help">At least 10 characters. A short sentence is easy to remember and hard to guess.</span></div>
       <button class="btn primary">Change password</button></form></div>`;
     $("#pw", b).onsubmit = async (e) => { e.preventDefault(); try { await API.call("password", Object.fromEntries(new FormData(e.target))); e.target.reset(); A.toast("Password changed"); } catch (er) { A.fail(er); } };
+  }
+  async function system(b) {
+    b.innerHTML = '<div class="card"><div class="bd"><div class="sk" style="height:220px"></div></div></div>';
+    if (API.demo) { b.innerHTML = `<div class="banner info">${icon("spark")}<div><b>Demo store</b>The system check runs on the real hosting. It tests PHP, file permissions, payments, email and whether private files are blocked from the internet.</div></div>`; return; }
+    let r; try { r = await API.get("health"); } catch (e) { A.fail(e); return; }
+    const fails = r.checks.filter((c) => c.state === "fail").length, warns = r.checks.filter((c) => c.state === "warn").length;
+    const badge = (s) => s === "ok" ? '<span class="badge ok">OK</span>' : s === "warn" ? '<span class="badge attn">Check</span>' : '<span class="badge crit">Fix</span>';
+    const groups = [...new Set(r.checks.map((c) => c.group))];
+    b.innerHTML = `<div class="banner ${fails ? "crit" : warns ? "warn" : "ok"}">${icon(fails ? "x" : "check")}<div><b>${fails ? fails + " thing" + (fails > 1 ? "s" : "") + " must be fixed before the shop can sell" : warns ? "Ready, with " + warns + " thing" + (warns > 1 ? "s" : "") + " to check" : "Everything checks out"}</b>Run this again after any change on the hosting.</div></div>
+      ${groups.map((g) => `<div class="card mb12"><div class="hd"><h2>${esc(g)}</h2></div><div class="bd" style="padding:8px 0 0"><table class="tbl"><tbody>${r.checks.filter((c) => c.group === g).map((c) => `<tr style="cursor:default"><td style="width:70px">${badge(c.state)}</td><td class="strong" style="width:34%">${esc(c.name)}</td><td class="muted">${esc(c.detail)}</td></tr>`).join("")}</tbody></table></div></div>`).join("")}
+      <button class="btn" id="again">${icon("refresh", "s")} Run again</button>`;
+    $("#again", b).onclick = () => system(b);
   }
   async function users(b) {
     const draw = (list) => {

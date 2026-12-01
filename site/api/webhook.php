@@ -21,6 +21,16 @@ foreach (explode(' ', $sigHeader) as $part) {
 if (!$ok) { http_response_code(403); exit; }
 
 $event = json_decode($raw, true);
+if (($event['type'] ?? '') === 'refund.succeeded') { // refund done in the Yoco portal: show it on the order
+    $order = bj_find_order_by_checkout((string) ($event['payload']['metadata']['checkoutId'] ?? ''));
+    if ($order && !str_starts_with($order['status'], 'REFUNDED')) {
+        $amt = (int) ($event['payload']['amount'] ?? 0);
+        $order['status'] = ($amt === 0 || $amt >= (int) $order['total']) ? 'REFUNDED' : 'PAID';
+        $order['events'][] = ['at' => date('c'), 'by' => 'Yoco', 'type' => 'refund', 'text' => 'Yoco refunded ' . bj_money($amt) . ($amt && $amt < (int) $order['total'] ? ' (part of the order).' : '.')];
+        bj_save_order($order);
+    }
+    http_response_code(200); exit;
+}
 if (($event['type'] ?? '') !== 'payment.succeeded') { http_response_code(200); exit; }
 
 $checkoutId = (string) ($event['payload']['metadata']['checkoutId'] ?? '');

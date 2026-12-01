@@ -90,7 +90,7 @@ try {
 
     // ---------------- everything below needs a logged-in user ----------------
     $me = need_user($me);
-    if (!in_array($action, ['bootstrap', 'order', 'request_file', 'users'], true) && $method !== 'POST') fail('Use POST for changes.', 405);
+    if (!in_array($action, ['bootstrap', 'order', 'request_file', 'users', 'health'], true) && $method !== 'POST') fail('Use POST for changes.', 405);
     if ($method === 'POST') need_csrf();
     $who = $me['name'];
 
@@ -348,6 +348,9 @@ try {
         $res = bj_publish(bj_catalog(), bj_config());
         bj_log($who, 'Changed store settings');
         bj_json(['settings' => bj_settings(bj_config()), 'store' => store_info(bj_config()), 'publish' => $res]);
+
+    case 'health': // System check: will this hosting run the shop?
+        bj_json(['checks' => bj_health($cfg)]);
 
     case 'users':
         bj_json(['users' => array_map('bj_user_public', $users)]);

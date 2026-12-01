@@ -21,7 +21,7 @@ function bj_config(): array {
 function bj_data_dir(): string {
     $dir = __DIR__ . '/data';
     if (!is_dir($dir)) { mkdir($dir, 0750, true); }
-    if (!is_file("$dir/.htaccess")) { file_put_contents("$dir/.htaccess", "Require all denied\nDeny from all\n"); }
+    if (!is_file("$dir/.htaccess")) { file_put_contents("$dir/.htaccess", "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n"); }
     return $dir;
 }
 
@@ -45,6 +45,7 @@ function bj_json($data, int $status = 200): void {
 function bj_orders_dir(): string {
     $dir = __DIR__ . '/orders';
     if (!is_dir($dir)) { mkdir($dir, 0750, true); }
+    if (!is_file("$dir/.htaccess")) { file_put_contents("$dir/.htaccess", "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n"); }
     return $dir;
 }
 
@@ -70,7 +71,7 @@ function bj_money(int $cents): string {
 }
 
 function bj_yoco(string $method, string $path, array $cfg, ?array $body = null, array $extraHeaders = []): array {
-    $ch = curl_init('https://payments.yoco.com' . $path);
+    $ch = curl_init(rtrim((string) ($cfg['yoco_api_base'] ?? 'https://payments.yoco.com'), '/') . $path); // yoco_api_base: only for local testing
     $headers = array_merge([
         'Authorization: Bearer ' . $cfg['yoco_secret_key'],
         'Content-Type: application/json',

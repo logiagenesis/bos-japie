@@ -43,7 +43,8 @@ Put images in `site/img/designs/`:
 2. Copy `api/config.sample.php` to `api/config.php` and fill in the Yoco secret key, `site_url`, `owner_email`, `from_email` (a mailbox on the hosting domain), the delivery fee and `admin_token`.
 3. Open `https://YOUR-SITE/admin/`, use the `admin_token` as the set-up code and create the owner's login. The store starts hidden from Google; at launch, turn off "Hide the store from Google" in Settings > Search engines and Google.
 4. Open `https://YOUR-SITE/api/register-webhook.php?token=YOUR_ADMIN_TOKEN` once. Copy the `whsec_...` secret it shows into `config.php`, then delete `register-webhook.php`.
-5. Place a test order with the Yoco **test** key. Check that both emails arrive and that the order file shows `PAID`.
-6. Swap in the **live** key, run step 4 again with the live key (webhooks are registered per key), and do one real low-value order.
+5. In the admin, open Settings > System check and fix anything marked Fix (PHP version, permissions, HTTPS, upload limits).
+6. Place a test order with the Yoco **test** key. Check that both emails arrive and that the order file shows `PAID`.
+7. Swap in the **live** key, run step 4 again with the live key (webhooks are registered per key), and do one real low-value order.
 
 Requirements: PHP 8.0+ with the cURL extension, HTTPS on the domain, and `mail()` enabled (standard on cPanel).

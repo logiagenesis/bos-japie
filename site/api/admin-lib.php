@@ -331,7 +331,7 @@ function bj_build_feed(array $cat, array $set, string $url): int {
 // ---------- custom design requests ----------
 function bj_requests_dir(): string {
     $dir = __DIR__ . '/requests';
-    if (!is_dir($dir)) { mkdir($dir, 0750, true); file_put_contents("$dir/.htaccess", "Require all denied\nDeny from all\n"); }
+    if (!is_dir($dir)) { mkdir($dir, 0750, true); file_put_contents("$dir/.htaccess", "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n"); }
     return $dir;
 }
 function bj_request_load(string $ref): array {
@@ -352,4 +352,49 @@ function bj_request_load(string $ref): array {
 }
 function bj_request_save(array $m): void {
     bj_write(bj_requests_dir() . "/{$m['ref']}/meta.json", json_encode($m, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+}
+
+// ---------- system check ----------
+function bj_health(array $cfg): array {
+    $out = [];
+    $add = function (string $group, string $name, string $state, string $detail) use (&$out) { $out[] = compact('group', 'name', 'state', 'detail'); };
+    $bytes = fn($v) => (int) $v * (['g' => 1073741824, 'm' => 1048576, 'k' => 1024][strtolower(substr(trim((string) $v), -1))] ?? 1);
+    $add('Server', 'PHP version', version_compare(PHP_VERSION, '8.0.0', '>=') ? 'ok' : 'fail', 'PHP ' . PHP_VERSION . ' (needs 8.0 or newer; set it in cPanel > MultiPHP Manager)');
+    foreach (['curl' => 'talks to Yoco', 'fileinfo' => 'checks uploaded pictures', 'mbstring' => 'text handling', 'json' => 'data files', 'openssl' => 'secure connections'] as $ext => $why) {
+        $add('Server', "PHP extension: $ext", extension_loaded($ext) ? 'ok' : 'fail', extension_loaded($ext) ? "Installed ($why)" : "Missing: turn it on in cPanel > Select PHP Version > Extensions ($why)");
+    }
+    $u = $bytes(ini_get('upload_max_filesize')); $p = $bytes(ini_get('post_max_size'));
+    $add('Server', 'Upload size limit', $u >= 8 * 1048576 ? 'ok' : 'warn', 'upload_max_filesize = ' . ini_get('upload_max_filesize') . ', post_max_size = ' . ini_get('post_max_size') . ($u >= 8 * 1048576 ? '' : '. Customers\' photos for custom designs can be bigger: set upload_max_filesize to 16M and post_max_size to 32M in cPanel > MultiPHP INI Editor.'));
+    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+    $add('Server', 'HTTPS', $https ? 'ok' : 'fail', $https ? 'The admin is on a secure connection' : 'Not on HTTPS. Turn on SSL (cPanel > SSL/TLS Status > Run AutoSSL). Yoco needs HTTPS.');
+    $add('Server', 'Email sending', function_exists('mail') || !empty($cfg['smtp_host']) ? (empty($cfg['smtp_host']) ? 'warn' : 'ok') : 'fail', !empty($cfg['smtp_host']) ? 'Through the mailbox ' . ($cfg['smtp_user'] ?? '') : 'Using the server\'s basic mail. Works, but emails can land in spam. Set the smtp_ values in api/config.php.');
+    // files the admin must be able to change
+    $paths = ['assets/catalog.json' => 'product list', 'api/skus.json' => 'price list', 't-shirts' => 'product pages', 'img/mockup' => 'product pictures', 'img/art' => 'artwork', 'img/blank' => 'blank shirts',
+        'sitemap.xml' => 'sitemap', 'robots.txt' => 'robots.txt', 'feeds' => 'Google feed', 'api' => 'orders, requests and settings'];
+    foreach ($paths as $rel => $what) {
+        $f = BJ_SITE . '/' . $rel; $ok = file_exists($f) ? is_writable($f) : is_writable(dirname($f));
+        $add('Files', $rel, $ok ? 'ok' : 'fail', $ok ? "Can be updated ($what)" : "The server cannot write here ($what). In cPanel > File Manager, set permissions to 755 for folders and 644 for files, owned by your cPanel user.");
+    }
+    foreach (glob(BJ_SITE . '/img/blank/*', GLOB_ONLYDIR) ?: [] as $d) { if (!is_writable($d)) $add('Files', 'img/blank/' . basename($d), 'fail', 'The server cannot write here (blank shirts).'); }
+    // configuration
+    $key = (string) ($cfg['yoco_secret_key'] ?? '');
+    $mode = str_starts_with($key, 'sk_live_') ? 'live' : (str_starts_with($key, 'sk_test_') && !str_contains($key, 'REPLACE') ? 'test' : '');
+    $add('Payments', 'Yoco secret key', $mode === 'live' ? 'ok' : ($mode === 'test' ? 'warn' : 'fail'), $mode === 'live' ? 'Live key: real payments' : ($mode === 'test' ? 'Test key: no real money moves. Swap in the live key to launch.' : 'No Yoco key yet (api/config.php)'));
+    $add('Payments', 'Payment confirmations (webhook)', !empty($cfg['yoco_webhook_secret']) ? 'ok' : 'fail', !empty($cfg['yoco_webhook_secret']) ? 'Webhook secret is set' : 'Not set: orders will never be marked Paid. Run api/register-webhook.php once.');
+    $add('Payments', 'Set-up file removed', is_file(__DIR__ . '/register-webhook.php') ? 'warn' : 'ok', is_file(__DIR__ . '/register-webhook.php') ? 'api/register-webhook.php is still on the server. Delete it once the webhook is registered.' : 'register-webhook.php is gone');
+    $site = rtrim((string) ($cfg['site_url'] ?? ''), '/');
+    $add('Shop', 'Shop address (site_url)', $site !== '' && !str_contains($site, 'REPLACE') ? 'ok' : 'fail', $site ?: 'Not set in api/config.php');
+    $tok = (string) ($cfg['admin_token'] ?? '');
+    $add('Shop', 'Set-up code', strlen($tok) >= 16 && !str_contains($tok, 'REPLACE') ? 'ok' : 'warn', strlen($tok) >= 16 ? 'Long and random' : 'admin_token in api/config.php is short or still the sample value');
+    $from = (string) ($cfg['from_email'] ?? ''); $host = parse_url($site, PHP_URL_HOST) ?: '';
+    $add('Shop', 'Sender address', $from && $host && str_ends_with(strtolower($from), '@' . preg_replace('/^www\./', '', strtolower($host))) ? 'ok' : 'warn', $from ? "$from" . ($host && !str_ends_with(strtolower($from), '@' . preg_replace('/^www\./', '', strtolower($host))) ? ' is not on ' . $host . ', so emails may be marked as spam' : '') : 'from_email is not set');
+    // the private files must not open from the internet
+    if ($site !== '' && function_exists('curl_init')) {
+        foreach (['api/config.php' => 'settings and keys', 'api/data/users.json' => 'staff logins', 'api/orders/' => 'order list'] as $rel => $what) {
+            $ch = curl_init("$site/$rel"); curl_setopt_array($ch, [CURLOPT_NOBODY => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 8, CURLOPT_FOLLOWLOCATION => false]);
+            curl_exec($ch); $code = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE); curl_close($ch);
+            $add('Security', "Blocked from the internet: $rel", in_array($code, [401, 403, 404], true) ? 'ok' : ($code === 0 ? 'warn' : 'fail'), $code === 0 ? 'Could not test (the server could not reach its own address)' : "HTTP $code" . (in_array($code, [401, 403, 404], true) ? '' : " - anyone can open the $what! The .htaccess files are not working on this server."));
+        }
+    }
+    return $out;
 }
