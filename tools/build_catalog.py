@@ -60,7 +60,11 @@ def main():
     green = PatternFill("solid", fgColor="D9F2D0")
     grey = PatternFill("solid", fgColor="EEEEEE")
 
-    active_designs = {k[0] for k in verified}
+    # designs shown as digital mock-ups of the owner's own artwork (tools/mockup)
+    mpath = ROOT / "tools/mockup/mockups.json"
+    mockups = json.loads(mpath.read_text(encoding="utf-8")) if mpath.exists() else {}
+    mockups = {k: v for k, v in mockups.items() if k not in {d for d, _, _ in verified}}  # real photos win
+    active_designs = {k[0] for k in verified} | set(mockups)
     design_photos = OrderedDict()
     for (dc, lc, cc), m in verified.items():
         for p in m["photos"]:
@@ -96,6 +100,8 @@ def main():
             if m:
                 ws.cell(r, col_photo, "Exact colour: " + ", ".join(f"#{p}" for p in m["photos"]))
                 ws.cell(r, col_ev, m["colour_evidence"])
+            elif design_code in mockups:
+                ws.cell(r, col_photo, f"Digital mock-up of owner's artwork (Facebook photo #{mockups[design_code]['fb_photo']})")
             else:
                 first = next(iter(design_photos[design_code].items()))
                 ws.cell(r, col_photo, f"Design photo #{first[0]} (shows {LINE_NAMES[first[1][0]]} {first[1][1]}); this colour not photographed")
@@ -118,8 +124,19 @@ def main():
         for p, (lc, cc) in design_photos.get(d["code"], {}).items():
             photos.append({"src": f"img/products/fb{p:03d}.jpg", "line": lc, "colour": cc,
                            "colourName": lines[lc]["colours"][cc]})
-        out_designs.append({"code": d["code"], "name": d["name"], "subject": d["subject"],
-                            "active": d["active"], "photos": photos, "options": opts})
+        # digital colour previews (tools/recolour) for colours we have not photographed
+        for o in opts:
+            if not o["images"] and photos and o["colour"] != photos[0]["colour"]:
+                pv = f"img/products/preview/{d['code']}-{o['colour']}.jpg"
+                if (ROOT / "site" / pv).exists():
+                    o["preview"] = pv
+        entry = {"code": d["code"], "name": d["name"], "subject": d["subject"],
+                 "active": d["active"], "photos": photos, "options": opts}
+        if d["code"] in mockups:
+            mk = mockups[d["code"]]
+            entry["mockup"] = {"art": f"img/art/{d['code']}.jpg", "box": mk["box"], "image": f"img/mockup/{d['code']}.jpg",
+                               "line": mk["default"]["line"], "colour": mk["default"]["colour"], "fbPhoto": mk["fb_photo"]}
+        out_designs.append(entry)
 
     out_lines = [{"code": c, "name": l["name"], "gsm": l["gsm"], "price": l["price"]}
                  for c, l in ((c, lines[c]) for c in LINE_NAMES if c in lines)]
@@ -138,7 +155,10 @@ def main():
     for d in out_designs:
         combos = "; ".join(f"{LINE_NAMES[o['line']]} {o['colourName']}" for o in d["options"] if o["images"])
         photos = ", ".join(ph["src"].split("fb")[1].split(".")[0].lstrip("0") for ph in d["photos"])
-        row = [d["name"], d["code"], "Active" if d["active"] else "Inactive - no verified photo", combos, photos, len(d["options"])]
+        status = "Active" if d["active"] else "Inactive - no verified photo"
+        if d.get("mockup"):
+            status = "Active - digital mock-up"; combos = f"Owner's artwork, Facebook photo #{d['mockup']['fbPhoto']}"; photos = "-"
+        row = [d["name"], d["code"], status, combos, photos, len(d["options"])]
         s.append(row)
         s.cell(s.max_row, 3).fill = green if d["active"] else grey
     for col, w in zip("ABCDEF", (24, 12, 30, 60, 20, 14)):

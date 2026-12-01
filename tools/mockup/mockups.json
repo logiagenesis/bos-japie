@@ -1,0 +1,717 @@
+{
+ "FLAM": {
+  "fb_photo": 2,
+  "box": [
+   525,
+   278,
+   150,
+   255
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "STO"
+  }
+ },
+ "GETR": {
+  "fb_photo": 10,
+  "box": [
+   476,
+   278,
+   248,
+   255
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "OLI"
+  }
+ },
+ "BERG": {
+  "fb_photo": 12,
+  "box": [
+   475,
+   278,
+   251,
+   255
+  ],
+  "default": {
+   "line": "MEN",
+   "colour": "GRM"
+  }
+ },
+ "KROO": {
+  "fb_photo": 16,
+  "box": [
+   501,
+   278,
+   199,
+   255
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "WHT"
+  }
+ },
+ "BUFF": {
+  "fb_photo": 19,
+  "box": [
+   462,
+   278,
+   276,
+   255
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "SAG"
+  }
+ },
+ "GEHI": {
+  "fb_photo": 20,
+  "box": [
+   458,
+   288,
+   285,
+   235
+  ],
+  "default": {
+   "line": "MEN",
+   "colour": "OAT"
+  }
+ },
+ "WILD": {
+  "fb_photo": 32,
+  "box": [
+   458,
+   304,
+   285,
+   202
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "STO"
+  }
+ },
+ "TIVI": {
+  "fb_photo": 34,
+  "box": [
+   458,
+   329,
+   285,
+   153
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "OLI"
+  }
+ },
+ "GROO": {
+  "fb_photo": 41,
+  "box": [
+   458,
+   336,
+   285,
+   139
+  ],
+  "default": {
+   "line": "MEN",
+   "colour": "GRM"
+  }
+ },
+ "VOLS": {
+  "fb_photo": 50,
+  "box": [
+   515,
+   278,
+   170,
+   255
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "WHT"
+  }
+ },
+ "DRAK": {
+  "fb_photo": 51,
+  "box": [
+   458,
+   313,
+   285,
+   185
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "SAG"
+  }
+ },
+ "AFRI": {
+  "fb_photo": 55,
+  "box": [
+   458,
+   303,
+   285,
+   205
+  ],
+  "default": {
+   "line": "MEN",
+   "colour": "OAT"
+  }
+ },
+ "BONS": {
+  "fb_photo": 56,
+  "box": [
+   458,
+   309,
+   285,
+   192
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "STO"
+  }
+ },
+ "LUIP": {
+  "fb_photo": 66,
+  "box": [
+   458,
+   331,
+   285,
+   149
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "OLI"
+  }
+ },
+ "KAPE": {
+  "fb_photo": 70,
+  "box": [
+   525,
+   278,
+   150,
+   255
+  ],
+  "default": {
+   "line": "MEN",
+   "colour": "GRM"
+  }
+ },
+ "JAGL": {
+  "fb_photo": 72,
+  "box": [
+   467,
+   278,
+   267,
+   255
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "WHT"
+  }
+ },
+ "TARE": {
+  "fb_photo": 73,
+  "box": [
+   458,
+   292,
+   285,
+   227
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "SAG"
+  }
+ },
+ "NJAL": {
+  "fb_photo": 75,
+  "box": [
+   468,
+   278,
+   264,
+   255
+  ],
+  "default": {
+   "line": "MEN",
+   "colour": "OAT"
+  }
+ },
+ "WATE": {
+  "fb_photo": 76,
+  "box": [
+   475,
+   278,
+   250,
+   255
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "STO"
+  }
+ },
+ "YSTE": {
+  "fb_photo": 77,
+  "box": [
+   458,
+   303,
+   285,
+   205
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "OLI"
+  }
+ },
+ "VISA": {
+  "fb_photo": 80,
+  "box": [
+   508,
+   278,
+   185,
+   255
+  ],
+  "default": {
+   "line": "MEN",
+   "colour": "GRM"
+  }
+ },
+ "VERK": {
+  "fb_photo": 81,
+  "box": [
+   458,
+   348,
+   285,
+   115
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "WHT"
+  }
+ },
+ "TIBO": {
+  "fb_photo": 82,
+  "box": [
+   463,
+   278,
+   275,
+   255
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "SAG"
+  }
+ },
+ "SWWP": {
+  "fb_photo": 83,
+  "box": [
+   474,
+   278,
+   252,
+   255
+  ],
+  "default": {
+   "line": "MEN",
+   "colour": "OAT"
+  }
+ },
+ "SWMA": {
+  "fb_photo": 84,
+  "box": [
+   458,
+   279,
+   285,
+   252
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "STO"
+  }
+ },
+ "STIN": {
+  "fb_photo": 88,
+  "box": [
+   490,
+   278,
+   220,
+   255
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "OLI"
+  }
+ },
+ "SEEK": {
+  "fb_photo": 89,
+  "box": [
+   468,
+   278,
+   264,
+   255
+  ],
+  "default": {
+   "line": "MEN",
+   "colour": "GRM"
+  }
+ },
+ "ROKA": {
+  "fb_photo": 90,
+  "box": [
+   461,
+   278,
+   279,
+   255
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "WHT"
+  }
+ },
+ "SEBR": {
+  "fb_photo": 91,
+  "box": [
+   458,
+   286,
+   285,
+   239
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "SAG"
+  }
+ },
+ "ROBO": {
+  "fb_photo": 93,
+  "box": [
+   481,
+   278,
+   239,
+   255
+  ],
+  "default": {
+   "line": "MEN",
+   "colour": "OAT"
+  }
+ },
+ "OLIF": {
+  "fb_photo": 96,
+  "box": [
+   506,
+   278,
+   188,
+   255
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "STO"
+  }
+ },
+ "POFA": {
+  "fb_photo": 97,
+  "box": [
+   458,
+   280,
+   285,
+   251
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "OLI"
+  }
+ },
+ "NYLK": {
+  "fb_photo": 98,
+  "box": [
+   458,
+   333,
+   285,
+   145
+  ],
+  "default": {
+   "line": "MEN",
+   "colour": "GRM"
+  }
+ },
+ "NAGA": {
+  "fb_photo": 99,
+  "box": [
+   466,
+   278,
+   269,
+   255
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "WHT"
+  }
+ },
+ "MISK": {
+  "fb_photo": 100,
+  "box": [
+   458,
+   310,
+   285,
+   190
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "SAG"
+  }
+ },
+ "MEER": {
+  "fb_photo": 101,
+  "box": [
+   538,
+   278,
+   124,
+   255
+  ],
+  "default": {
+   "line": "MEN",
+   "colour": "OAT"
+  }
+ },
+ "LEWY": {
+  "fb_photo": 103,
+  "box": [
+   458,
+   282,
+   285,
+   246
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "STO"
+  }
+ },
+ "LUSK": {
+  "fb_photo": 104,
+  "box": [
+   458,
+   309,
+   285,
+   192
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "OLI"
+  }
+ },
+ "LEEU": {
+  "fb_photo": 105,
+  "box": [
+   531,
+   278,
+   138,
+   255
+  ],
+  "default": {
+   "line": "MEN",
+   "colour": "GRM"
+  }
+ },
+ "KOED": {
+  "fb_photo": 111,
+  "box": [
+   508,
+   278,
+   185,
+   255
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "WHT"
+  }
+ },
+ "JAKK": {
+  "fb_photo": 112,
+  "box": [
+   500,
+   278,
+   201,
+   255
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "SAG"
+  }
+ },
+ "IETE": {
+  "fb_photo": 114,
+  "box": [
+   458,
+   343,
+   285,
+   125
+  ],
+  "default": {
+   "line": "MEN",
+   "colour": "OAT"
+  }
+ },
+ "HOEP": {
+  "fb_photo": 115,
+  "box": [
+   458,
+   287,
+   285,
+   236
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "STO"
+  }
+ },
+ "GEMS": {
+  "fb_photo": 116,
+  "box": [
+   503,
+   278,
+   195,
+   255
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "OLI"
+  }
+ },
+ "GBNH": {
+  "fb_photo": 117,
+  "box": [
+   458,
+   298,
+   285,
+   215
+  ],
+  "default": {
+   "line": "MEN",
+   "colour": "GRM"
+  }
+ },
+ "DASS": {
+  "fb_photo": 118,
+  "box": [
+   458,
+   309,
+   285,
+   192
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "WHT"
+  }
+ },
+ "ERDV": {
+  "fb_photo": 119,
+  "box": [
+   458,
+   326,
+   285,
+   158
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "SAG"
+  }
+ },
+ "ELAN": {
+  "fb_photo": 120,
+  "box": [
+   510,
+   278,
+   180,
+   255
+  ],
+  "default": {
+   "line": "MEN",
+   "colour": "OAT"
+  }
+ },
+ "KLIP": {
+  "fb_photo": 121,
+  "box": [
+   461,
+   278,
+   279,
+   255
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "STO"
+  }
+ },
+ "BRUI": {
+  "fb_photo": 123,
+  "box": [
+   458,
+   304,
+   285,
+   203
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "OLI"
+  }
+ },
+ "VLVA": {
+  "fb_photo": 124,
+  "box": [
+   458,
+   314,
+   285,
+   183
+  ],
+  "default": {
+   "line": "MEN",
+   "colour": "GRM"
+  }
+ },
+ "GEOO": {
+  "fb_photo": 132,
+  "box": [
+   530,
+   278,
+   141,
+   255
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "WHT"
+  }
+ },
+ "BLWB": {
+  "fb_photo": 135,
+  "box": [
+   491,
+   278,
+   218,
+   255
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "SAG"
+  }
+ },
+ "BAGE": {
+  "fb_photo": 139,
+  "box": [
+   496,
+   278,
+   209,
+   255
+  ],
+  "default": {
+   "line": "MEN",
+   "colour": "OAT"
+  }
+ },
+ "BAKO": {
+  "fb_photo": 140,
+  "box": [
+   493,
+   278,
+   214,
+   255
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "STO"
+  }
+ }
+}

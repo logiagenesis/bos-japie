@@ -7,10 +7,8 @@
   const $ = (id) => document.getElementById(id);
   const R = (c) => "R" + (c / 100).toLocaleString("en-ZA", { maximumFractionDigits: 2 });
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  // On-screen guide colours for the 15 garment colours (approximate, for display only).
-  const SWATCH = { GGM: "#56535a", GRM: "#b7b6b3", MIL: "#6c7055", OAT: "#d2c8b6", RBM: "#3a6fb0",
-    OLI: "#5d6644", STO: "#d8d0bd", WHT: "#ffffff", IVO: "#f3ecda", TEA: "#2f7f86", SAG: "#a7b18f", TOB: "#97633a", DPK: "#d3a1a3",
-    PBL: "#a9c8e4", PNK: "#e79cbc" };
+  // Swatch colours = fabric colour as it appears in the product photos (tools/recolour/targets.py).
+  const SWATCH = { GGM: "#635b64", GRM: "#bbbbc1", RBM: "#2d74b3", OLI: "#666d57", OAT: "#b4aaa3", WHT: "#e8e8ea", STO: "#b7b29f", MIL: "#676b59", IVO: "#e2dbca", TEA: "#28767e", SAG: "#96a080", TOB: "#8c5c37", DPK: "#c09294", PBL: "#96b4cf", PNK: "#d48aaa" };
   const FIT_BLURB = { MEN: "Melange, 185gsm", UNI: "Classic, 165gsm", FEM: "Ladies cut, 165gsm", KID: "Ages 1 to 14, 145gsm" };
 
   let catalog, lines = {}, fit = "ALL", settings = { deliveryFee: 9900, freeDeliveryFrom: 100000 };
@@ -28,7 +26,22 @@
   const lineColours = (code) => [...new Map(active()[0].options.filter((o) => o.line === code).map((o) => [o.colour, o.colourName])).entries()];
   const dotsHtml = (codes, max) => codes.slice(0, max).map((c) => `<i class="dot" style="background:${SWATCH[c] || "#ccc"}"></i>`).join("") + (codes.length > max ? `<em>+${codes.length - max}</em>` : "");
   // photo for a card / option: exact colour if photographed, otherwise the design's first verified photo
-  const photoFor = (d, o) => (o && o.images.length ? o.images[0] : d.photos[0].src);
+  const photoFor = (d, o) => (o && o.images.length ? o.images[0] : o && o.preview ? o.preview : d.mockup ? d.mockup.image : d.photos[0].src);
+
+  // Digital mock-ups: blank shirt in the chosen colour + the owner's artwork, multiplied like ink on fabric.
+  const loadImg = (src) => new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = src; });
+  const mockCache = {};
+  function mockupURL(d, colour) {
+    const k = d.code + "-" + colour;
+    if (!mockCache[k]) mockCache[k] = Promise.all([loadImg(`img/blank/${colour}.jpg`), loadImg(d.mockup.art)]).then(([base, art]) => {
+      const c = document.createElement("canvas"); c.width = base.naturalWidth; c.height = base.naturalHeight;
+      const x = c.getContext("2d"); x.drawImage(base, 0, 0);
+      x.globalCompositeOperation = "multiply";
+      const [bx, by, bw, bh] = d.mockup.box; x.drawImage(art, bx, by, bw, bh);
+      return c.toDataURL("image/jpeg", 0.88);
+    });
+    return mockCache[k];
+  }
 
   function renderFitTiles() {
     $("fitTiles").innerHTML = catalog.lines.map((l) => {
@@ -58,7 +71,7 @@
       const prices = [...new Set(o.map((x) => lines[x.line].price))];
       const cols = [...new Set(o.map((x) => x.colour))];
       const exact = o.find((x) => x.images.length);
-      const img = exact ? exact.images[0] : d.photos[0].src;
+      const img = exact ? exact.images[0] : d.mockup ? d.mockup.image : d.photos[0].src;
       return `<button class="card" data-c="${d.code}"><div class="ph"><img ${i > 3 ? 'loading="lazy"' : ""} decoding="async" width="520" height="520" src="${esc(sm(img))}" alt="${esc(d.name)} T-shirt"></div>
         <h3>${esc(d.name)}</h3><p class="sub">${esc(d.subject)}</p>
         <div class="meta"><span class="pr">${prices.length > 1 ? "From " : ""}${R(Math.min(...prices))}</span><span class="dots" aria-label="${cols.length} colours">${dotsHtml(cols, 5)}</span></div></button>`;
@@ -68,19 +81,57 @@
 
   const opt = () => cur.options.find((o) => o.line === sel.line && o.colour === sel.colour);
 
-  function showImages(o) {
-    const imgs = o.images.length ? o.images : cur.photos.map((p) => p.src);
-    const main = $("pMain");
-    const set = (src) => {
-      main.innerHTML = `<img src="${esc(src)}" alt="${esc(cur.name)} T-shirt" width="1200" height="1200">` +
-        (o.images.length ? "" : `<span class="chosen"><i style="background:${SWATCH[o.colour]}"></i>Your colour: ${esc(o.colourName)}</span>`);
-    };
-    set(imgs[0]);
-    $("pThumbs").innerHTML = imgs.length > 1 ? imgs.map((s, i) => `<button class="${i ? "" : "on"}" data-s="${esc(s)}" aria-label="Photo ${i + 1}"><img src="${esc(sm(s))}" alt=""></button>`).join("") : "";
-    $("pThumbs").querySelectorAll("button").forEach((b) => (b.onclick = () => { set(b.dataset.s); $("pThumbs").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); }));
-    if (o.images.length) { $("pPhotoNote").textContent = ""; return; }
+  // Which picture to show for an option, and what to say about it.
+  function mediaFor(o) {
+    if (cur.mockup) {
+      const isDefault = o.colour === cur.mockup.colour;
+      return { imgs: [cur.mockup.image], mock: !isDefault, mockup: true,
+        note: `Digital mock-up: this is Bos-Japie's own ${cur.name} artwork shown on a blank ${o.colourName} shirt. It is not a photo; print size and placement on your shirt may differ slightly.` };
+    }
     const p = cur.photos[0];
-    $("pPhotoNote").textContent = `Photo shows the ${lines[p.line].name} ${p.colourName} shirt. Yours will be ${lines[o.line].name} ${o.colourName} with the same print.`;
+    if (o.images.length) return { imgs: o.images, note: "" };
+    if (o.preview) return { imgs: [o.preview], preview: true,
+      note: `Colour preview: ${o.colourName} is shown digitally, made from our photo of the ${p.colourName} shirt. The print and shirt are the same; real fabric colour can look slightly different.` };
+    return { imgs: cur.photos.map((x) => x.src),
+      note: `Photo shows the ${lines[p.line].name} ${p.colourName} shirt. Yours will be ${lines[o.line].name} ${o.colourName} with the same print.` };
+  }
+
+  function showImages(o) {
+    const m = mediaFor(o);
+    const main = $("pMain");
+    if (m.mockup) {
+      const chip = `<span class="chosen"><i style="background:${SWATCH[o.colour]}"></i>Digital mock-up</span>`;
+      $("pThumbs").innerHTML = ""; $("pPhotoNote").textContent = m.note;
+      if (!m.mock) { main.innerHTML = `<img src="${esc(cur.mockup.image)}" alt="${esc(cur.name)} T-shirt in ${esc(o.colourName)}" width="1200" height="1200">` + chip; return; }
+      main.classList.add("loading");
+      mockupURL(cur, o.colour).then((url) => {
+        if (sel.colour !== o.colour) return;
+        main.innerHTML = `<img src="${url}" alt="${esc(cur.name)} T-shirt in ${esc(o.colourName)}" width="1200" height="1200">` + chip;
+      }).catch(() => { main.innerHTML = `<img src="${esc(cur.mockup.image)}" alt="" width="1200" height="1200">`; })
+        .finally(() => main.classList.remove("loading"));
+      return;
+    }
+    const set = (src) => {
+      const big = new Image();
+      big.src = src;
+      const done = () => {
+        main.innerHTML = `<img src="${esc(src)}" alt="${esc(cur.name)} T-shirt in ${esc(o.colourName)}" width="1200" height="1200">` +
+          (m.preview ? `<span class="chosen"><i style="background:${SWATCH[o.colour]}"></i>Colour preview</span>` : "");
+      };
+      // show the small version immediately, swap to the big one when it has loaded
+      if (!big.complete) main.innerHTML = `<img src="${esc(sm(src))}" alt="" width="1200" height="1200">`;
+      if (big.complete) done(); else big.onload = () => { if (sel.colour === o.colour && sel.line === o.line) done(); };
+    };
+    set(m.imgs[0]);
+    $("pThumbs").innerHTML = m.imgs.length > 1 ? m.imgs.map((s, i) => `<button class="${i ? "" : "on"}" data-s="${esc(s)}" aria-label="Photo ${i + 1}"><img src="${esc(sm(s))}" alt=""></button>`).join("") : "";
+    $("pThumbs").querySelectorAll("button").forEach((b) => (b.onclick = () => { set(b.dataset.s); $("pThumbs").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); }));
+    $("pPhotoNote").textContent = m.note;
+  }
+
+  // warm the browser cache with the small pictures of every colour in this fit, so switching is instant
+  function preloadFit() {
+    if (cur.mockup) { loadImg(cur.mockup.art).catch(() => {}); return; }
+    cur.options.filter((o) => o.line === sel.line).forEach((o) => { const m = mediaFor(o); const i = new Image(); i.src = sm(m.imgs[0]); });
   }
 
   function renderProduct() {
@@ -110,6 +161,7 @@
     $("pFacts").innerHTML = [`${L.name} fit, ${L.gsm.replace("GSM", "gsm")}`, `Sizes ${o.sizes[0]} to ${o.sizes[o.sizes.length - 1]}`, `${cols.length} colours in this fit`].map((x) => `<li>${esc(x)}</li>`).join("") +
       `<li>Printed to order: about 5 to 9 working days to main centres. <a href="delivery.html">Delivery</a> · <a href="returns.html">Returns</a></li>`;
     showImages(o);
+    preloadFit();
   }
 
   const qty = () => Math.max(1, Math.min(50, parseInt($("pQty").value, 10) || 1));
@@ -118,7 +170,7 @@
     lastFocus = from || null;
     cur = catalog.designs.find((d) => d.code === code);
     const pool = optsFor(cur, fit);
-    const start = pool.find((o) => o.images.length) || pool[0];
+    const start = (cur.mockup && pool.find((o) => o.line === cur.mockup.line && o.colour === cur.mockup.colour)) || pool.find((o) => o.images.length) || pool[0];
     sel = { line: start.line, colour: start.colour, size: null };
     $("pName").textContent = cur.name; $("pSubject").textContent = cur.subject;
     $("pQty").value = 1;
