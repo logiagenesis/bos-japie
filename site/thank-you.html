@@ -1,15 +1,34 @@
 <!doctype html>
-<html lang="en-ZA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thank you | Bos-Japie</title><link rel="stylesheet" href="assets/style.css?v=0c4df24207"></head>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ec">
+<title>Thank you | Bos-Japie</title>
+<meta name="description" content="Your Bos-Japie order has been received.">
+<link rel="icon" href="img/brand/logo-sm.png">
+<link rel="stylesheet" href="assets/style.css?v=3096df12a5">
+</head>
 <body>
-<header class="top"><a class="brand" href="./"><img src="img/brand/logo-sm.png" alt="" width="40" height="39"><span>Bos-Japie</span></a></header>
+<p class="note-bar"><a href="tel:+27631478128"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></svg>063 147 8128</a><a href="mailto:info@bos-japie.co.za"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>info@bos-japie.co.za</a></p>
+<header class="top">
+  <a class="brand" href="./" aria-label="Bos-Japie home">
+    <img src="img/brand/logo-sm.png" alt="" width="40" height="39">
+    <span>Bos-Japie</span>
+  </a>
+  <nav class="top-nav" aria-label="Main">
+    <a href="./#shop">Shop</a>
+    <a href="options.html">Fits &amp; colours</a>
+    <a href="options.html#custom">Custom</a>
+  </nav>
+  <a class="btn btn-ink btn-sm" href="./#shop">Shop</a>
+</header>
 <main class="page">
-  <h1>Thank you!</h1>
-  <p id="msg">Your payment is being confirmed. You'll receive an email confirmation shortly.</p>
-  <p>Your shirts are printed to order. We'll contact you with delivery details.</p>
-  <p>Questions? <a href="mailto:info@bos-japie.co.za">info@bos-japie.co.za</a> or <a href="https://wa.me/27631478128">WhatsApp 063 147 8128</a>.</p>
-  <p><a class="btn btn-ink" href="./">Back to the shop</a></p>
-</main>
+<h1>Thank you!</h1>
+<p id="msg" class="lead">Your payment is being confirmed. You'll receive an email confirmation shortly.</p>
+<p>Your shirts are printed to order. Most orders reach main centres within 5 to 9 working days; you will get a tracking number by email when your parcel leaves us. See <a href="delivery.html">Delivery</a> for details.</p>
+<p>Questions? <a href="mailto:info@bos-japie.co.za">info@bos-japie.co.za</a> or <a href="https://wa.me/27631478128">WhatsApp 063 147 8128</a>.</p>
+<p><a class="btn btn-ink" href="./">Back to the shop</a></p>
 <script>
 (function(){
   var o = new URLSearchParams(location.search).get('order');
@@ -17,4 +36,12 @@
   try { localStorage.removeItem('bj_cart'); } catch (e) {}
 })();
 </script>
-</body></html>
+
+</main>
+<footer class="foot">
+  <div class="foot-brand"><img src="img/brand/logo-sm.png" alt="" width="40" height="39" loading="lazy"><span>Bos-Japie</span></div>
+  <p><a href="tel:+27631478128">063 147 8128</a><br><a href="mailto:info@bos-japie.co.za">info@bos-japie.co.za</a><br><a href="https://wa.me/27631478128">WhatsApp us</a> · <a href="https://www.facebook.com/bosjapie">Facebook</a></p>
+  <p class="foot-links"><a href="options.html">Fits, colours &amp; sizes</a><a href="delivery.html">Delivery</a><a href="returns.html">Returns &amp; exchanges</a><a href="terms.html">Terms of sale</a><a href="privacy.html">Privacy</a></p>
+</footer>
+</body>
+</html>

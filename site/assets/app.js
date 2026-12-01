@@ -13,7 +13,7 @@
     PBL: "#a9c8e4", PNK: "#e79cbc" };
   const FIT_BLURB = { MEN: "Melange, 185gsm", UNI: "Classic, 165gsm", FEM: "Ladies cut, 165gsm", KID: "Ages 1 to 14, 145gsm" };
 
-  let catalog, lines = {}, fit = "ALL", settings = { deliveryFee: 0, freeDeliveryFrom: 0 };
+  let catalog, lines = {}, fit = "ALL", settings = { deliveryFee: 9900, freeDeliveryFrom: 100000 };
   let cur = null, sel = {}, lastFocus = null;
 
   let mem = [];
@@ -37,11 +37,6 @@
         <span class="dots">${dotsHtml(cols, 8)}</span><small>${cols.length} colours</small></button>`;
     }).join("");
     $("fitTiles").querySelectorAll("button").forEach((b) => (b.onclick = () => { setFit(b.dataset.f); $("shop").scrollIntoView(); }));
-  }
-
-  function renderColourRange() {
-    $("colourRange").innerHTML = catalog.lines.map((l) => `<div><h3>${esc(l.name)} · ${esc(l.gsm.replace("GSM", "gsm"))}</h3><ul>${
-      lineColours(l.code).map(([c, n]) => `<li><i style="background:${SWATCH[c]}"></i>${esc(n)}</li>`).join("")}</ul></div>`).join("");
   }
 
   function setFit(f) { fit = f; renderNav(); renderGrid(); }
@@ -112,7 +107,8 @@
     $("addBtn").textContent = sel.size ? "Add to cart" : "Pick a size";
     const subj = cur.subject.toLowerCase();
     $("pDesc").textContent = `Bos-Japie ${o.colourName} T-shirt with ${article(subj)} ${subj}${subj === cur.name.toLowerCase() ? "" : ` (${cur.name})`} print on the front.`;
-    $("pFacts").innerHTML = [`${L.name} fit, ${L.gsm.replace("GSM", "gsm")} cotton`, `Sizes ${o.sizes[0]} to ${o.sizes[o.sizes.length - 1]}`, `${cols.length} colours in this fit`].map((x) => `<li>${esc(x)}</li>`).join("");
+    $("pFacts").innerHTML = [`${L.name} fit, ${L.gsm.replace("GSM", "gsm")}`, `Sizes ${o.sizes[0]} to ${o.sizes[o.sizes.length - 1]}`, `${cols.length} colours in this fit`].map((x) => `<li>${esc(x)}</li>`).join("") +
+      `<li>Printed to order: about 5 to 9 working days to main centres. <a href="delivery.html">Delivery</a> · <a href="returns.html">Returns</a></li>`;
     showImages(o);
   }
 
@@ -176,7 +172,7 @@
     catch (e) { $("grid").innerHTML = `<p class="err">The shop could not load. Please refresh, or WhatsApp us on 063 147 8128.</p>`; return; }
     catalog.lines.forEach((l) => (lines[l.code] = l));
     try { const s = await (await fetch("api/checkout.php?settings=1")).json(); if (s && typeof s.deliveryFee === "number") settings = s; } catch (e) {}
-    renderFitTiles(); renderNav(); renderGrid(); renderColourRange();
+    renderFitTiles(); renderNav(); renderGrid();
     $("search").oninput = renderGrid;
     $("addBtn").onclick = add;
     $("qMinus").onclick = () => { $("pQty").value = qty() - 1 || 1; renderProduct(); };

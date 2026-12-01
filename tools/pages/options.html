@@ -1,0 +1,49 @@
+<!--title: Fits, colours & sizes-->
+<!--desc: Every Bos-Japie fit, all 15 garment colours and the sizes each fit comes in.-->
+<h1>Fits, colours &amp; sizes</h1>
+<p class="lead">Every animal design is printed on order, so you can have it in any fit, any colour of that fit, and any size. Here is everything on offer.</p>
+
+<h2>How ordering works</h2>
+<ol class="steps">
+  <li><b>Pick your animal.</b> Choose a design in the <a href="./#shop">shop</a>.</li>
+  <li><b>Pick your fit.</b> Mens, Unisex, Ladies or Kids.</li>
+  <li><b>Pick your colour.</b> Each fit has its own colour range (below).</li>
+  <li><b>Pick your size</b> and pay securely by card. We print it and courier it to you.</li>
+</ol>
+
+<h2>The four fits</h2>
+<div class="fit-table" id="fitTable"><p class="muted">Loading…</p></div>
+
+<h2>Colours by fit</h2>
+<p class="muted small">Colours on screen are a guide; real fabric may look slightly different. Melange colours have a soft, flecked look.</p>
+<div class="colour-lists" id="colourLists"></div>
+
+<h2>Not sure about your size?</h2>
+<p>A full size chart in centimetres is on its way. Until then, measure a T-shirt you already like across the chest (armpit to armpit) and WhatsApp us the number; we will tell you which size to order.</p>
+<p><a class="btn btn-line" href="https://wa.me/27631478128?text=Hi%20Bos-Japie%2C%20can%20you%20help%20me%20with%20sizing%3F">Ask about sizing on WhatsApp</a></p>
+
+<h2 id="custom">Create your own design</h2>
+<p>Want your own animal, a farm name, a team or a family reunion shirt? Send us your idea or artwork on WhatsApp. We will quote, send you a digital proof to approve, and print only once you are happy. Custom and bulk orders are quoted separately.</p>
+<p><a class="btn btn-wa" href="https://wa.me/27631478128?text=Hi%20Bos-Japie%2C%20I%27d%20like%20to%20create%20my%20own%20design">Create your own design on WhatsApp</a></p>
+
+<script>
+(async function(){
+  const SW={GGM:"#56535a",GRM:"#b7b6b3",MIL:"#6c7055",OAT:"#d2c8b6",RBM:"#3a6fb0",OLI:"#5d6644",STO:"#d8d0bd",WHT:"#ffffff",IVO:"#f3ecda",TEA:"#2f7f86",SAG:"#a7b18f",TOB:"#97633a",DPK:"#d3a1a3",PBL:"#a9c8e4",PNK:"#e79cbc"};
+  const BL={MEN:"Mens fit, melange colours",UNI:"Unisex fit",FEM:"Ladies fit",KID:"Kids sizes, ages 1 to 14"};
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const R=c=>"R"+(c/100).toLocaleString("en-ZA");
+  const c=await (await fetch("assets/catalog.json?v="+Date.now().toString(36).slice(0,-3))).json();
+  const d=c.designs.find(x=>x.active);
+  const fitData=c.lines.map(l=>{
+    const opts=d.options.filter(o=>o.line===l.code);
+    const sizes=[...new Set(opts.flatMap(o=>o.sizes))];
+    return {...l,opts,sizes};
+  });
+  document.getElementById("fitTable").innerHTML=fitData.map(f=>`<div class="fit-row"><div><h3>${esc(f.name)}</h3><p class="muted">${esc(BL[f.code]||"")}</p></div>
+    <dl><div><dt>Price</dt><dd>${R(f.price)}</dd></div><div><dt>Weight</dt><dd>${esc(f.gsm.replace("GSM","gsm"))}</dd></div>
+    <div><dt>Sizes</dt><dd>${esc(f.sizes[0])} to ${esc(f.sizes[f.sizes.length-1])}</dd></div><div><dt>Colours</dt><dd>${f.opts.length}</dd></div></dl></div>`).join("");
+  document.getElementById("colourLists").innerHTML=fitData.map(f=>`<section class="clist"><h3>${esc(f.name)} <span>${f.opts.length} colours</span></h3><ul>${
+    f.opts.map(o=>{const most=Math.min(...f.opts.map(x=>x.sizes.length));const extra=o.sizes.slice(most);const ex=o.sizes.length>most?` <small>(also ${esc(extra.join(", "))})</small>`:"";
+      return `<li><i style="background:${SW[o.colour]}"></i><span>${esc(o.colourName)}${ex}</span></li>`}).join("")}</ul></section>`).join("");
+})();
+</script>

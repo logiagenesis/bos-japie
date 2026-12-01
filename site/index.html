@@ -10,10 +10,10 @@
 <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/products/fb297.jpg" as="image" fetchpriority="high">
-<link rel="stylesheet" href="assets/style.css?v=0c4df24207">
+<link rel="stylesheet" href="assets/style.css?v=3096df12a5">
 </head>
 <body>
-<p class="note-bar">Adults R355 · Kids R260 · 15 colours</p>
+<p class="note-bar"><a href="tel:+27631478128"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></svg>063 147 8128</a><a href="mailto:info@bos-japie.co.za"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>info@bos-japie.co.za</a></p>
 
 <header class="top">
   <a class="brand" href="./" aria-label="Bos-Japie home">
@@ -22,8 +22,8 @@
   </a>
   <nav class="top-nav" aria-label="Main">
     <a href="#shop">Shop</a>
-    <a href="#colours">Colours</a>
-    <a href="#about">About</a>
+    <a href="options.html">Fits &amp; colours</a>
+    <a href="options.html#custom">Custom</a>
   </nav>
   <button class="cart-btn" id="cartBtn" aria-label="Open cart">
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M5 8h14l-1.2 12H6.2L5 8Zm4 0V6a3 3 0 0 1 6 0v2"/></svg>
@@ -36,10 +36,11 @@
   <div class="hero-copy">
     <p class="kicker">Die bos roep</p>
     <h1>Wildlife you can wear.</h1>
-    <p class="lede">South African animals on good cotton. Pick your animal, your fit, one of 15 colours and your size.</p>
+    <p class="lede">South African wildlife on quality T-shirts. Pick your animal, your fit, one of 15 colours and your size. Adults R355, kids R260.</p>
     <div class="cta">
       <a class="btn btn-ink" href="#shop">Shop the designs</a>
       <a class="btn btn-line" href="#fits">Shop by fit</a>
+      <a class="btn btn-wa" href="https://wa.me/27631478128?text=Hi%20Bos-Japie%2C%20I%27d%20like%20to%20create%20my%20own%20design"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.2-.3-.2-.5-.3Z"/></svg>Create your own design</a>
     </div>
   </div>
   <figure class="hero-img">
@@ -50,6 +51,7 @@
 <section class="fits" id="fits" aria-labelledby="fitsH">
   <h2 id="fitsH" class="sec-h">Shop by fit</h2>
   <div class="fit-grid" id="fitTiles"></div>
+  <p class="more"><a href="options.html">All fits, colours &amp; sizes →</a></p>
 </section>
 
 <section id="shop" class="shop" aria-labelledby="shopTitle">
@@ -64,26 +66,21 @@
   <div id="grid" class="grid" aria-live="polite"></div>
 </section>
 
-<section class="colours" id="colours" aria-labelledby="colH">
-  <h2 id="colH" class="sec-h">15 colours</h2>
-  <p class="muted">Every design comes in every colour of its fit. Colours on screen are a guide.</p>
-  <div id="colourRange" class="range"></div>
-</section>
 
 <section class="about" id="about">
   <img src="img/brand/logo.png" alt="Bos-Japie logo" width="160" height="155" loading="lazy">
   <div>
     <h2 class="sec-h">Born in the bushveld</h2>
     <p>Born from a deep love for the African bushveld, our T-shirts are more than just fabric and thread. They are stories woven from the golden grasslands, the roar of a distant lion, and the whisper of the wind through ancient trees.</p>
-    <p><a class="btn btn-line" href="https://wa.me/27631478128?text=Hi%20Bos-Japie%2C%20I%27d%20like%20to%20ask%20about%20a%20custom%20or%20bulk%20order">Custom or bulk order? WhatsApp us</a></p>
+    <p><a class="btn btn-line" href="options.html">See all fits, colours &amp; sizes</a></p>
   </div>
 </section>
 </main>
 
 <footer class="foot">
   <div class="foot-brand"><img src="img/brand/logo-sm.png" alt="" width="40" height="39" loading="lazy"><span>Bos-Japie</span></div>
-  <p><a href="mailto:info@bos-japie.co.za">info@bos-japie.co.za</a><br><a href="https://wa.me/27631478128">WhatsApp 063 147 8128</a><br><a href="https://www.facebook.com/bosjapie">Facebook</a></p>
-  <p class="small"><a href="terms.html">Terms, delivery &amp; returns</a> · <a href="privacy.html">Privacy</a></p>
+  <p><a href="tel:+27631478128">063 147 8128</a><br><a href="mailto:info@bos-japie.co.za">info@bos-japie.co.za</a><br><a href="https://wa.me/27631478128">WhatsApp us</a> · <a href="https://www.facebook.com/bosjapie">Facebook</a></p>
+  <p class="foot-links"><a href="options.html">Fits, colours &amp; sizes</a><a href="delivery.html">Delivery</a><a href="returns.html">Returns &amp; exchanges</a><a href="terms.html">Terms of sale</a><a href="privacy.html">Privacy</a></p>
 </footer>
 
 <dialog id="productDlg" class="sheet" aria-labelledby="pName">
@@ -139,6 +136,6 @@
   </div>
 </dialog>
 
-<script src="assets/app.js?v=c986a7b966"></script>
+<script src="assets/app.js?v=3b03bee26b"></script>
 </body>
 </html>

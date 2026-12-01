@@ -1,0 +1,14 @@
+<!--title: Thank you-->
+<!--desc: Your Bos-Japie order has been received.-->
+<h1>Thank you!</h1>
+<p id="msg" class="lead">Your payment is being confirmed. You'll receive an email confirmation shortly.</p>
+<p>Your shirts are printed to order. Most orders reach main centres within 5 to 9 working days; you will get a tracking number by email when your parcel leaves us. See <a href="delivery.html">Delivery</a> for details.</p>
+<p>Questions? <a href="mailto:info@bos-japie.co.za">info@bos-japie.co.za</a> or <a href="https://wa.me/27631478128">WhatsApp 063 147 8128</a>.</p>
+<p><a class="btn btn-ink" href="./">Back to the shop</a></p>
+<script>
+(function(){
+  var o = new URLSearchParams(location.search).get('order');
+  if (o && /^BJ-[0-9]{6}-[A-F0-9]{5}$/.test(o)) document.getElementById('msg').textContent = 'Order ' + o + ': your payment is being confirmed. You will receive an email confirmation shortly.';
+  try { localStorage.removeItem('bj_cart'); } catch (e) {}
+})();
+</script>

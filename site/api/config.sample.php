@@ -16,10 +16,10 @@ return [
     // Sender address. Must be a mailbox on the hosting domain or mail may be rejected as spam.
     'from_email'          => 'orders@REPLACE.example.co.za',
 
-    // Delivery charge in cents (e.g. 9900 = R99). CONFIRM WITH THE CLIENT before going live.
-    'delivery_fee'        => 0,
+    // Delivery charge in cents. R99 / free from R1,000 matches the DRAFT delivery page. CONFIRM WITH THE CLIENT.
+    'delivery_fee'        => 9900,
     // Free delivery from this subtotal in cents (0 = never free).
-    'free_delivery_from'  => 0,
+    'free_delivery_from'  => 100000,
 
     // Long random string. Needed once to run register-webhook.php: ...?token=THIS_VALUE
     'admin_token'         => 'REPLACE_WITH_A_LONG_RANDOM_STRING',
