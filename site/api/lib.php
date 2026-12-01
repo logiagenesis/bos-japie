@@ -6,7 +6,32 @@ function bj_config(): array {
     if (!is_file($file)) {
         bj_json(['error' => 'Shop is not configured yet (api/config.php missing).'], 500);
     }
-    return require $file;
+    $cfg = require $file;
+    // Settings changed in the admin (Settings page) override config.php. Secrets (Yoco keys, SMTP password) never live here.
+    $s = __DIR__ . '/data/settings.json';
+    if (is_file($s)) {
+        $over = json_decode((string) file_get_contents($s), true);
+        foreach (['delivery_fee', 'free_delivery_from', 'owner_email', 'custom_email', 'store_name', 'store_phone'] as $k) {
+            if (is_array($over) && array_key_exists($k, $over)) { $cfg[$k] = $over[$k]; }
+        }
+    }
+    return $cfg;
+}
+
+function bj_data_dir(): string {
+    $dir = __DIR__ . '/data';
+    if (!is_dir($dir)) { mkdir($dir, 0750, true); }
+    if (!is_file("$dir/.htaccess")) { file_put_contents("$dir/.htaccess", "Require all denied\nDeny from all\n"); }
+    return $dir;
+}
+
+/** Write a file safely: temp file + rename, so a half-written catalogue is never served. */
+function bj_write(string $path, string $data): void {
+    $tmp = $path . '.tmp-' . bin2hex(random_bytes(4));
+    if (file_put_contents($tmp, $data, LOCK_EX) === false || !rename($tmp, $path)) {
+        @unlink($tmp);
+        throw new RuntimeException('Could not write ' . basename($path));
+    }
 }
 
 function bj_json($data, int $status = 200): void {

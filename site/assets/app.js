@@ -215,7 +215,7 @@
     count();
     try { catalog = await (await fetch("assets/catalog.json?v=" + Date.now().toString(36).slice(0, -3))).json(); }
     catch (e) { $("grid").innerHTML = `<p class="err">The shop could not load. Please refresh, or WhatsApp us on 063 147 8128.</p>`; return; }
-    catalog.lines.forEach((l) => (lines[l.code] = l));
+    catalog.lines.forEach((l) => { lines[l.code] = l; (l.colours || []).forEach((c) => c.hex && (SWATCH[c.code] = c.hex)); }); // swatches set in the admin
     try { const s = await (await fetch("api/checkout.php?settings=1")).json(); if (s && typeof s.deliveryFee === "number") settings = s; } catch (e) {}
     const wantFit = new URLSearchParams(location.search).get("fit");
     if (wantFit && lines[wantFit]) fit = wantFit;

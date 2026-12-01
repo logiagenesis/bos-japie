@@ -32,6 +32,7 @@ $paidAmount = (int) ($event['payload']['amount'] ?? 0);
 $order['status'] = ($paidAmount === 0 || $paidAmount === (int) $order['total']) ? 'PAID' : 'PAID - AMOUNT MISMATCH, CHECK YOCO';
 $order['paidAt'] = date('c');
 $order['paymentId'] = $event['payload']['id'] ?? '';
+$order['events'][] = ['at' => date('c'), 'by' => 'Yoco', 'type' => 'paid', 'text' => 'Payment of ' . bj_money($paidAmount ?: (int) $order['total']) . ' was confirmed by Yoco.'];
 bj_save_order($order);
 
 $text = bj_order_text($order);

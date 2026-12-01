@@ -54,6 +54,8 @@ $order = [
     'orderId' => $orderId, 'createdAt' => date('c'), 'status' => 'AWAITING PAYMENT',
     'items' => $items, 'subtotal' => $subtotal, 'delivery' => $delivery, 'total' => $total,
     'customer' => $customer, 'checkoutId' => null,
+    'fulfillment' => 'unfulfilled',
+    'events' => [['at' => date('c'), 'by' => 'Shop', 'type' => 'created', 'text' => 'Customer started checkout on the online store.']],
 ];
 
 // ---- Yoco checkout ----

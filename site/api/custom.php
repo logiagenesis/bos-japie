@@ -57,6 +57,9 @@ $body = "New custom design request $ref\n\n"
 $keep = "$dir/$ref"; mkdir($keep, 0750);
 file_put_contents("$keep/request.txt", $body . "\nReceived: " . date('c') . "\nIP: " . ($_SERVER['REMOTE_ADDR'] ?? '') . "\n");
 foreach ($attachments as $a) file_put_contents("$keep/{$a['name']}", $a['data']);
+file_put_contents("$keep/meta.json", json_encode(['ref' => $ref, 'receivedAt' => date('c'), 'status' => 'new', 'name' => $name, 'email' => $email,
+    'phone' => $phone, 'fit' => $fit, 'colour' => $colour, 'qty' => $qty, 'idea' => $idea, 'files' => array_column($attachments, 'name'), 'notes' => []],
+    JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
 
 $to = $cfg['custom_email'] ?? $cfg['owner_email'];
 if (!bj_mail($cfg, $to, "Custom design request $ref from $name", $body, $email, $attachments)) {
