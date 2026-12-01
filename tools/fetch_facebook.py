@@ -1,4 +1,4 @@
-"""Pull the latest Bos-Japie Facebook posts into the site (runs 3x a day from GitHub Actions).
+"""Pull the 3 latest Bos-Japie Facebook posts into the site (runs every morning at 05:00 SAST from GitHub Actions).
 
 Needs the environment variable APIFY_TOKEN (GitHub: Settings > Secrets and variables > Actions).
 Uses the Apify actor apify/facebook-posts-scraper (about US$0.02 per run).
@@ -15,7 +15,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = "https://www.facebook.com/bosjapie"
-KEEP = 4
+KEEP = 3
 
 
 def get(url, data=None, timeout=180):

@@ -1,5 +1,5 @@
 # Publishes the site/ folder as a GitHub Pages preview on every push to main,
-# and 3 times a day refreshes the "Latest from Facebook" section first.
+# and every morning at 05:00 SAST refreshes the "Latest from Facebook" section first.
 # Needs: repo Settings > Pages > Source = "GitHub Actions",
 #        and secret APIFY_TOKEN (Settings > Secrets and variables > Actions) for the Facebook refresh.
 # If the Facebook refresh fails, the run is marked failed (GitHub emails the repo owner) but the site still deploys
@@ -9,7 +9,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "5 4,10,16 * * *"   # 06:05, 12:05 and 18:05 South African time
+    - cron: "0 3 * * *"   # every morning 05:00 South African time
   workflow_dispatch:
 permissions:
   contents: write
