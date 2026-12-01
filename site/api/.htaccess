@@ -1,0 +1,5 @@
+# Only the public endpoints may be called from the web.
+<FilesMatch "^(config|config\.sample|lib)\.php$|\.json$">
+  Require all denied
+</FilesMatch>
+Options -Indexes
