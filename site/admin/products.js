@@ -26,7 +26,7 @@
       $$(".viewsw button", v).forEach((b) => b.classList.toggle("on", b.dataset.v === view));
       const list = sorting ? A.S.catalog.designs : rows();
       if (sorting) {
-        $("#bulk", v).innerHTML = `<div class="bulkbar" style="background:#eaf4ff">${icon("grip", "s")}<b>Drag products into the order you want them in the shop.</b> The first product shows first.<span style="margin-left:auto"></span><button class="btn sm" id="sCancel">Cancel</button><button class="btn primary sm" id="sSave">Save order</button></div>`;
+        $("#bulk", v).innerHTML = `<div class="bulkbar">${icon("grip", "s")}<b>Drag products into the order you want them in the shop.</b> The first product shows first.<span style="margin-left:auto"></span><button class="btn sm" id="sCancel">Cancel</button><button class="btn primary sm" id="sSave">Save order</button></div>`;
         $("#list", v).innerHTML = `<table class="tbl"><tbody>${list.map((d, i) => `<tr draggable="true" data-c="${d.code}"><td style="width:32px" class="drag">${icon("grip", "s")}</td><td style="width:40px" class="muted">${i + 1}</td><td style="width:56px">${thumb(d)}</td><td class="strong">${esc(d.name)}</td><td>${statusBadge(d)}</td></tr>`).join("")}</tbody></table>`;
         dnd($("tbody", v)); $("#sCancel", v).onclick = () => { sorting = false; draw(); };
         $("#sSave", v).onclick = async (e) => {
@@ -164,7 +164,7 @@
           <div class="field"><label for="fDesc">Description</label><textarea class="in" id="fDesc" rows="4" maxlength="2000" placeholder="Optional. A sentence or two about the design.">${esc(ed.description || "")}</textarea></div>
         </div></div>
         <div class="card"><div class="hd"><h2>Artwork and print preview</h2><span class="muted" id="artInfo"></span></div><div class="bd">
-          <div id="noArt" ${art ? "hidden" : ""}><div class="drop" id="dz" style="padding:40px 20px"><div style="width:64px;height:64px;margin:0 auto 10px;border-radius:16px;background:#f1f1f1;display:grid;place-items:center">${icon("image")}</div><button class="btn primary" type="button">${icon("upload", "s")} Upload artwork</button><div class="muted mt8">JPG or PNG. Black ink on a white background works best. Drop the file here.</div></div></div>
+          <div id="noArt" ${art ? "hidden" : ""}><div class="drop" id="dz" style="padding:40px 20px"><div class="ic-box">${icon("image")}</div><button class="btn primary" type="button">${icon("upload", "s")} Upload artwork</button><div class="muted mt8">JPG or PNG. Black ink on a white background works best. Drop the file here.</div></div></div>
           <div id="hasArt" ${art ? "" : "hidden"}><div class="studio">
             <div class="stage" id="stage"><canvas id="cv" width="1200" height="1200"></canvas><div class="box" id="box"><span class="tag" id="boxTag"></span><span class="h"></span></div><div class="hint">Drag the print to move it. Drag the corner to resize.</div></div>
             <div><div class="lbl">Fit</div><div class="fitpick" id="fits"></div><div class="lbl mt12">Colour</div><div class="swatches" id="sws"></div>

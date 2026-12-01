@@ -176,23 +176,23 @@
     const line = (arr) => arr.map((p, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p.v).toFixed(1)).join("");
     const id = "g" + Math.random().toString(36).slice(2, 7);
     let g = "";
-    for (let k = 0; k <= 4; k++) { const v = (top * k) / 4, yy = y(v); g += `<line x1="${P.l}" x2="${W - P.r}" y1="${yy}" y2="${yy}" stroke="#ebebeb"/><text x="${P.l - 8}" y="${yy + 4}" text-anchor="end">${o.money ? A.Rk(v) : Math.round(v)}</text>`; }
+    for (let k = 0; k <= 4; k++) { const v = (top * k) / 4, yy = y(v); g += `<line x1="${P.l}" x2="${W - P.r}" y1="${yy}" y2="${yy}" stroke="#20202f"/><text x="${P.l - 8}" y="${yy + 4}" text-anchor="end">${o.money ? A.Rk(v) : Math.round(v)}</text>`; }
     const step = Math.max(1, Math.ceil(pts.length / 7));
     pts.forEach((p, i) => { if (i % step === 0 || i === pts.length - 1) g += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${esc(p.l)}</text>`; });
     const dots = pts.map((p, i) => `<g class="pt"><rect x="${x(i) - (W / pts.length) / 2}" y="${P.t}" width="${W / pts.length}" height="${H - P.t - P.b}" fill="transparent"><title>${esc(p.full || p.l)}: ${o.money ? A.R(p.v) : p.v}</title></rect></g>`).join("");
-    return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:${H}px"><defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2f6b4c" stop-opacity=".28"/><stop offset="1" stop-color="#2f6b4c" stop-opacity="0"/></linearGradient></defs>${g}
-      ${cmp.length ? `<path d="${line(cmp)}" fill="none" stroke="#b5b5b5" stroke-width="1.6" stroke-dasharray="4 4"/>` : ""}
-      <path d="${line(pts)}L${x(pts.length - 1)} ${y(0)}L${x(0)} ${y(0)}Z" fill="url(#${id})"/><path d="${line(pts)}" fill="none" stroke="#1e4d36" stroke-width="2.2" stroke-linejoin="round"/>${dots}</svg>`;
+    return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:${H}px"><defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#00ffff" stop-opacity=".28"/><stop offset="1" stop-color="#00ffff" stop-opacity="0"/></linearGradient></defs>${g}
+      ${cmp.length ? `<path d="${line(cmp)}" fill="none" stroke="#4a4a66" stroke-width="1.6" stroke-dasharray="4 4"/>` : ""}
+      <path d="${line(pts)}L${x(pts.length - 1)} ${y(0)}L${x(0)} ${y(0)}Z" fill="url(#${id})"/><path d="${line(pts)}" fill="none" stroke="#00ffff" stroke-width="2.2" stroke-linejoin="round" style="filter:drop-shadow(0 0 4px rgba(0,255,255,.7))"/>${dots}</svg>`;
   };
   A.spark = (vals) => {
     const W = 120, H = 34, max = Math.max(1, ...vals);
     const d = vals.map((v, i) => (i ? "L" : "M") + ((i * W) / Math.max(1, vals.length - 1)).toFixed(1) + " " + (H - 3 - (v / max) * (H - 6)).toFixed(1)).join("");
-    return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#2f6b4c" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`;
+    return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#00ffff" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`;
   };
   A.bars = (rows, money) => {
     const max = Math.max(1, ...rows.map((r) => r.v));
-    return rows.map((r) => `<div style="display:grid;grid-template-columns:110px 1fr 90px;gap:10px;align-items:center;margin:8px 0"><span class="nowrap" style="overflow:hidden;text-overflow:ellipsis">${r.sw ? `<i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${r.sw};margin-right:6px;box-shadow:0 0 0 1px rgba(0,0,0,.15) inset"></i>` : ""}${esc(r.l)}</span>
-      <div style="height:10px;border-radius:6px;background:#f1f1f1;overflow:hidden"><i style="display:block;height:100%;width:${(r.v / max) * 100}%;background:linear-gradient(90deg,#1e4d36,#2f6b4c 60%,#c8a24a);border-radius:6px"></i></div><span class="right strong">${money ? A.R(r.v, false) : r.v}</span></div>`).join("");
+    return rows.map((r) => `<div style="display:grid;grid-template-columns:110px 1fr 90px;gap:10px;align-items:center;margin:8px 0"><span class="nowrap" style="overflow:hidden;text-overflow:ellipsis">${r.sw ? `<i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${r.sw};margin-right:6px;box-shadow:0 0 0 1px rgba(255,255,255,.2) inset"></i>` : ""}${esc(r.l)}</span>
+      <div style="height:10px;border-radius:6px;background:#20202f;overflow:hidden"><i style="display:block;height:100%;width:${(r.v / max) * 100}%;background:linear-gradient(90deg,#00f0c0,#00ffff);box-shadow:0 0 8px rgba(0,255,255,.6);border-radius:6px"></i></div><span class="right strong">${money ? A.R(r.v, false) : r.v}</span></div>`).join("");
   };
   /** bucket orders by day over a range */
   A.series = (orders, days, val) => {
@@ -218,7 +218,7 @@
     $("#app").innerHTML = `
     <div class="savebar" id="savebar"><div class="msg">${icon("spark", "s")} Unsaved changes</div><button class="btn ghost" id="sbDiscard">Discard</button><button class="btn light" id="sbSave">Save</button></div>
     <header class="topbar">
-      <a class="tb-brand" href="#/"><span class="tb-mark"><b>L</b></span><span>Logi-Ink<small>Commerce</small></span></a>
+      <a class="tb-brand" href="#/"><img src="brand/logi-ink-mark.png" alt=""><span>LOGI-INK<small>Commerce</small></span></a>
       <div class="row" style="justify-content:center"><button class="tb-btn menu-btn" id="menuBtn" aria-label="Menu">${icon("menu")}</button>
         <div class="tb-search" id="searchBtn" role="button" tabindex="0">${icon("search", "s")}<span>Search orders, products, customers</span><kbd>Ctrl K</kbd></div></div>
       <div class="tb-end">
@@ -351,17 +351,18 @@
     $("#app").innerHTML = `<div class="auth">
       <div class="wall"><div class="cols"></div><div class="quote"><span>${esc(state.store.tagline || "Your store")}</span><b>Everything for ${esc(state.store.name)}, in one place.</b></div></div>
       <div class="side-f"><div class="box">
+        <div class="brandline"><img src="brand/logi-ink-mark.png" alt=""><div><b>LOGI-INK</b><small>Commerce</small></div></div>
         <div class="logo"><img src="${esc(state.store.logo)}" alt=""><div><h1>${setup ? "Set up your store admin" : "Log in"}</h1><p class="muted">${setup ? "Create the owner account for " + esc(state.store.name) : "Continue to " + esc(state.store.name)}</p></div></div>
         <form class="card" id="authForm">
           ${setup ? `<div class="field"><label>Set-up code</label><input class="in" name="token" required autocomplete="off"><span class="help">The admin_token value in api/config.php. Your web developer has it.</span></div>
             <div class="field"><label>Your name</label><input class="in" name="name" required autocomplete="name"></div>` : ""}
           <div class="field"><label>Email</label><input class="in" type="email" name="email" required autocomplete="username" value="${API.demo ? "info@bos-japie.co.za" : ""}"></div>
           <div class="field"><label>Password</label><input class="in" type="password" name="password" required minlength="${setup ? 10 : 1}" autocomplete="${setup ? "new-password" : "current-password"}" value="${API.demo ? "demo-password" : ""}">${setup ? '<span class="help">At least 10 characters.</span>' : ""}</div>
-          <p class="err" style="color:#8e0b21;min-height:18px;margin:-4px 0 8px" id="authErr"></p>
+          <p class="err" style="min-height:18px;margin:-4px 0 8px" id="authErr"></p>
           <button class="btn primary" type="submit">${setup ? "Create account" : "Log in"}</button>
           ${API.demo ? '<p class="muted center mt12" style="font-size:12px">Demo store: just press Log in.</p>' : ""}
         </form>
-        <div class="foot"><span>Logi-Ink Commerce</span><a href="${esc(state.store.siteUrl || "..")}/">Go to the online store</a></div>
+        <div class="foot"><a href="https://logi-ink.co.za" target="_blank" rel="noopener">Made by Logi-Ink</a><a href="${esc(state.store.siteUrl || "..")}/">Go to the online store</a></div>
       </div></div></div>`;
     fetch("../assets/catalog.json").then((r) => r.json()).then(add).catch(render);
     $("#authForm").onsubmit = async (e) => {
@@ -426,11 +427,11 @@
       <div class="layout" style="grid-template-columns:minmax(0,1fr) 380px">
         <div class="stack">
           <div class="card"><div class="hd"><h2>Things to do</h2></div><div class="bd" style="padding:8px 0 0">
-            ${[[toFulfil.length, "orders", "#ffeb78", toFulfil.length === 1 ? "Order to fulfil" : "Orders to fulfil", "Paid, waiting to be printed", "#/orders?tab=unfulfilled"],
-               [inProd.length, "truck", "#e0f0ff", "In production", "Printing now, ready to ship soon", "#/orders?tab=production"],
-               [pending.length, "cash", "#ffd6a4", pending.length === 1 ? "Payment in progress" : "Payments in progress", "Customers busy paying on Yoco", "#/orders?tab=unpaid"],
-               [newReq.length, "brush", "#e9e2ff", newReq.length === 1 ? "New custom design request" : "New custom design requests", "Reply with a quote and a proof", "#/requests"]]
-              .map(([n, ic, bg, t, s, hr]) => `<a class="todo" href="${hr}"><span class="ic" style="background:${bg}">${icon(ic)}</span><div><b>${n} ${t.toLowerCase()}</b><span class="muted">${s}</span></div><span class="go">${icon("next", "s")}</span></a>`).join("")}
+            ${[[toFulfil.length, "orders", "t-yellow", toFulfil.length === 1 ? "Order to fulfil" : "Orders to fulfil", "Paid, waiting to be printed", "#/orders?tab=unfulfilled"],
+               [inProd.length, "truck", "t-cyan", "In production", "Printing now, ready to ship soon", "#/orders?tab=production"],
+               [pending.length, "cash", "t-gold", pending.length === 1 ? "Payment in progress" : "Payments in progress", "Customers busy paying on Yoco", "#/orders?tab=unpaid"],
+               [newReq.length, "brush", "t-pink", newReq.length === 1 ? "New custom design request" : "New custom design requests", "Reply with a quote and a proof", "#/requests"]]
+              .map(([n, ic, bg, t, s, hr]) => `<a class="todo" href="${hr}"><span class="ic ${bg}">${icon(ic)}</span><div><b>${n} ${t.toLowerCase()}</b><span class="muted">${s}</span></div><span class="go">${icon("next", "s")}</span></a>`).join("")}
           </div></div>
           <div class="card"><div class="hd"><h2>Recent orders</h2><a class="btn plain sm" href="#/orders">View all</a></div><div class="bd" style="padding:8px 0 0">
             <table class="tbl"><tbody>${S.orders.slice(0, 6).map((o) => `<tr data-h="#/orders/${o.orderId}"><td class="strong">${esc(o.orderId)}</td><td>${esc(o.customer.name)}<div class="subtle" style="font-size:12px">${A.when(o.createdAt)}</div></td><td class="hide-m">${A.payBadge(o)}</td><td class="hide-m">${A.fulBadge(o)}</td><td class="right strong">${A.R(o.total)}</td></tr>`).join("") || `<tr><td class="empty">No orders yet</td></tr>`}</tbody></table>
@@ -443,7 +444,7 @@
             ${topList.map(([c, n]) => { const d = A.design(c); return `<a class="top-p" href="#/products/${c}" style="color:inherit;text-decoration:none"><img src="${esc(A.designImg(d))}" alt=""><div style="flex:1"><b>${esc(d ? d.name : c)}</b><div class="bar"><i style="width:${(n / topMax) * 100}%"></i></div></div><span class="strong">${n} sold</span></a>`; }).join("") || '<div class="empty" style="padding:24px">No sales in this period yet.</div>'}
           </div></div>
           <div class="card"><div class="hd"><h2>Activity</h2><a class="btn plain sm" href="#/settings/activity">All</a></div><ul class="feed mt8">
-            ${S.activity.slice(0, 6).map((a) => `<li><span class="avatar" style="width:22px;height:22px;font-size:10px;border-radius:6px">${esc(A.initials(a.by))}</span><span><b>${esc(a.by)}</b> ${esc(a.text.charAt(0).toLowerCase() + a.text.slice(1))}</span><span class="when">${A.when(a.at)}</span></li>`).join("") || '<li class="muted">Nothing yet.</li>'}
+            ${S.activity.slice(0, 6).map((a) => `<li><span class="avatar alt" style="width:24px;height:24px;font-size:10px;border-radius:6px">${esc(A.initials(a.by))}</span><span><b>${esc(a.by)}</b> ${esc(a.text.charAt(0).toLowerCase() + a.text.slice(1))}</span><span class="when">${A.when(a.at)}</span></li>`).join("") || '<li class="muted">Nothing yet.</li>'}
           </ul></div>
         </div>
       </div></div>`;

@@ -20,9 +20,9 @@
     const sec = parts[0];
     if (!sec) {
       v.innerHTML = `<div class="page"><div class="ph"><h1>Settings</h1></div>
-        <div class="card mb16"><div class="bd row gap12"><img src="${esc(A.S.store.logo)}" alt="" style="width:52px;height:52px;border-radius:12px;box-shadow:var(--card);padding:4px;background:#fff"><div><h2>${esc(A.S.store.name)}</h2><span class="muted">${esc((A.S.store.siteUrl || "").replace(/^https?:\/\//, ""))}</span></div><div style="margin-left:auto" class="muted">Logged in as ${esc(A.S.user.name)} (${A.S.user.role === "owner" ? "Store owner" : "Staff"})</div></div></div>
+        <div class="card mb16"><div class="bd row gap12"><img src="${esc(A.S.store.logo)}" alt="" style="width:52px;height:52px;border-radius:12px;padding:4px;background:#fff"><div><h2>${esc(A.S.store.name)}</h2><span class="muted">${esc((A.S.store.siteUrl || "").replace(/^https?:\/\//, ""))}</span></div><div style="margin-left:auto" class="muted">Logged in as ${esc(A.S.user.name)} (${A.S.user.role === "owner" ? "Store owner" : "Staff"})</div></div></div>
         <div class="set-grid">${SECTIONS.map(([k, ic, t, d]) => `<a class="set-item" href="#/settings/${k}"><span class="ic">${icon(ic)}</span><div><b>${t}</b><span class="muted">${d}</span></div></a>`).join("")}</div>
-        <p class="muted center mt16" style="font-size:12px">Logi-Ink Commerce · built by <a href="https://logi-ink.co.za" target="_blank" rel="noopener">Logi-Ink</a></p></div>`;
+        <div class="foot-sig"><img src="brand/logi-ink-mark.png" alt="">Logi-Ink Commerce · built by <a href="https://logi-ink.co.za" target="_blank" rel="noopener">Logi-Ink</a></div></div>`;
       return;
     }
     const s = SECTIONS.find((x) => x[0] === sec);
@@ -70,12 +70,12 @@
       `<div class="card mb12"><div class="hd"><h2>Emails the shop sends</h2></div><div class="bd" style="padding:0">${[
         ["To you", "New order started (not paid yet)", "When a customer goes to pay"], ["To you", "PAID: order …", "When Yoco confirms the payment"], ["To the customer", "Order confirmed", "When Yoco confirms the payment"],
         ["To the customer", "Your order has shipped", "When you fulfil and tick “send shipping details”"], ["To you", "Custom design request", "With the customer's pictures attached"], ["To the customer", "We received your design idea", "Straight after they send the form"]]
-        .map(([who, t, w]) => `<div class="todo"><span class="ic" style="background:#f1f1f1">${icon("mail", "s")}</span><div><b>${t}</b><span class="muted">${who} · ${w}</span></div></div>`).join("")}</div></div>
+        .map(([who, t, w]) => `<div class="todo"><span class="ic t-cyan">${icon("mail", "s")}</span><div><b>${t}</b><span class="muted">${who} · ${w}</span></div></div>`).join("")}</div></div>
       <div class="banner ${A.S.store.smtp ? "ok" : "warn"}">${icon("mail")}<div><b>${A.S.store.smtp ? "Sending through your own mailbox" : "Sending with the server's basic mail"}</b>${A.S.store.smtp ? "Emails go out through the store's mailbox, which gives the best delivery." : "Emails may land in spam. Ask Logi-Ink to connect the store's mailbox (SMTP) in api/config.php."}</div></div>`);
   };
   function payments(b) {
     const p = A.S.store.payments;
-    b.innerHTML = `<div class="card mb12"><div class="bd row gap12"><div style="width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,#00a3e0,#0072ce);display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;flex:none">yoco</div>
+    b.innerHTML = `<div class="card mb12"><div class="bd row gap12"><div class="yoco">yoco</div>
       <div style="flex:1"><h2>Yoco online payments</h2><p class="muted">Card, Apple Pay and Google Pay on Yoco's secure page. Yoco charges per sale; there is no monthly fee.</p></div>
       ${p === "live" ? '<span class="badge ok">Live</span>' : p === "test" ? '<span class="badge attn">Test mode</span>' : '<span class="badge crit">Not set up</span>'}</div>
       <div class="bd"><div class="kv" style="grid-template-columns:auto 1fr"><span class="muted">Mode</span><span>${p === "live" ? "Live: real money" : p === "test" ? "Test: no real money moves" : "No Yoco key yet"}</span><span class="muted">Payment confirmations</span><span>${A.S.store.webhook ? "Connected (orders are marked Paid automatically)" : "Not connected yet"}</span></div></div>
@@ -96,7 +96,7 @@
     void st;
   }
   function activity(b) {
-    b.innerHTML = `<div class="card"><ul class="feed">${A.S.activity.map((a) => `<li><span class="avatar" style="width:24px;height:24px;font-size:10px;border-radius:6px">${esc(A.initials(a.by))}</span><span><b>${esc(a.by)}</b> · ${esc(a.text)}</span><span class="when">${A.when(a.at)}</span></li>`).join("") || '<li class="muted">Nothing yet.</li>'}</ul></div><p class="muted mt8" style="font-size:12px">Shows the last 60 changes. Order history is on each order's timeline.</p>`;
+    b.innerHTML = `<div class="card"><ul class="feed">${A.S.activity.map((a) => `<li><span class="avatar alt" style="width:24px;height:24px;font-size:10px;border-radius:6px">${esc(A.initials(a.by))}</span><span><b>${esc(a.by)}</b> · ${esc(a.text)}</span><span class="when">${A.when(a.at)}</span></li>`).join("") || '<li class="muted">Nothing yet.</li>'}</ul></div><p class="muted mt8" style="font-size:12px">Shows the last 60 changes. Order history is on each order's timeline.</p>`;
   }
   function account(b) {
     b.innerHTML = `<div class="card"><div class="bd row gap12"><span class="avatar lg">${esc(A.initials(A.S.user.name))}</span><div><b>${esc(A.S.user.name)}</b><div class="muted">${esc(A.S.user.email)} · ${A.S.user.role === "owner" ? "Store owner" : "Staff"}</div></div></div>
@@ -108,7 +108,7 @@
   async function users(b) {
     const draw = (list) => {
       b.innerHTML = `<div class="card"><div class="hd"><h2>Staff (${list.length})</h2>${owner() ? `<button class="btn primary sm" id="add">${icon("plus", "s")} Add staff</button>` : ""}</div><div class="bd" style="padding:8px 0 0"><table class="tbl"><tbody>
-        ${list.map((u) => `<tr style="cursor:default"><td><div class="row"><span class="avatar">${esc(A.initials(u.name))}</span><div><b>${esc(u.name)}</b>${u.id === A.S.user.id ? ' <span class="badge nodot" style="height:18px">You</span>' : ""}<div class="muted">${esc(u.email)}</div></div></div></td><td>${u.role === "owner" ? '<span class="badge dark nodot">Store owner</span>' : '<span class="badge nodot">Staff</span>'}</td><td class="muted hide-m">${u.lastLogin ? "Last login " + A.when(u.lastLogin) : "Never logged in"}</td><td class="right">${owner() && u.id !== A.S.user.id ? `<button class="btn ghost sm" data-del="${u.id}" data-n="${esc(u.name)}">Remove</button>` : ""}</td></tr>`).join("")}</tbody></table></div></div>
+        ${list.map((u) => `<tr style="cursor:default"><td><div class="row"><span class="avatar alt">${esc(A.initials(u.name))}</span><div><b>${esc(u.name)}</b>${u.id === A.S.user.id ? ' <span class="badge nodot" style="height:18px">You</span>' : ""}<div class="muted">${esc(u.email)}</div></div></div></td><td>${u.role === "owner" ? '<span class="badge dark nodot">Store owner</span>' : '<span class="badge nodot">Staff</span>'}</td><td class="muted hide-m">${u.lastLogin ? "Last login " + A.when(u.lastLogin) : "Never logged in"}</td><td class="right">${owner() && u.id !== A.S.user.id ? `<button class="btn ghost sm" data-del="${u.id}" data-n="${esc(u.name)}">Remove</button>` : ""}</td></tr>`).join("")}</tbody></table></div></div>
         <div class="banner info mt12">${icon("users")}<div><b>Owners and staff</b>Staff can manage orders, products and requests. Only owners can change settings and staff accounts.</div></div>`;
       if ($("#add", b)) $("#add", b).onclick = () => A.modal({ title: "Add staff", ok: "Add staff", body: `<div class="field"><label>Name</label><input class="in" id="n"></div><div class="field"><label>Email</label><input class="in" id="e" type="email"></div><div class="field"><label>Temporary password</label><input class="in" id="p" type="text" minlength="10"><span class="help">At least 10 characters. Give it to them in person; they can change it under Your account.</span></div><div class="field"><label>Role</label><select class="in" id="r"><option value="staff">Staff</option><option value="owner">Store owner</option></select></div>`,
         onOk: async (m) => { const r = await API.call("user_add", { name: $("#n", m).value, email: $("#e", m).value, password: $("#p", m).value, role: $("#r", m).value }); A.toast("Staff added"); draw(r.users); } });
