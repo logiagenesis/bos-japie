@@ -224,6 +224,22 @@
     } catch (err) { $("checkoutErr").textContent = err.message; $("payBtn").disabled = false; $("payBtn").textContent = "Pay securely with card"; }
   }
 
+  // "Latest from Facebook": assets/facebook.json is refreshed 3x a day by GitHub Actions (tools/fetch_facebook.py)
+  async function renderFacebook() {
+    try {
+      const f = await (await fetch("assets/facebook.json?v=" + Date.now().toString(36).slice(0, -4))).json();
+      const fresh = Date.now() - new Date(f.fetchedAt).getTime() < 14 * 864e5;   // hide if the refresh has been broken for 2 weeks
+      if (!fresh || !f.posts || !f.posts.length) return;
+      const fmt = new Intl.DateTimeFormat("en-ZA", { day: "numeric", month: "short" });
+      $("fbGrid").innerHTML = f.posts.slice(0, 4).map((p) => {
+        const t = (p.text || "").replace(/\s+/g, " ").trim();
+        return `<a class="fb-post" href="${esc(p.url)}" rel="noopener" target="_blank"><span class="fb-img"><img src="${esc(p.img)}" alt="" loading="lazy" decoding="async"></span>
+          <span class="fb-meta">${esc(fmt.format(new Date(p.time)))}</span><span class="fb-text">${esc(t || "New on our Facebook page")}</span></a>`;
+      }).join("");
+      $("fbFeed").hidden = false;
+    } catch (e) {}
+  }
+
   // close a dialog by tapping its backdrop
   const backdropClose = (dlg) => dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
 
@@ -233,7 +249,7 @@
     catch (e) { $("grid").innerHTML = `<p class="err">The shop could not load. Please refresh, or WhatsApp us on 063 147 8128.</p>`; return; }
     catalog.lines.forEach((l) => (lines[l.code] = l));
     try { const s = await (await fetch("api/checkout.php?settings=1")).json(); if (s && typeof s.deliveryFee === "number") settings = s; } catch (e) {}
-    renderFitTiles(); renderNav(); renderGrid();
+    renderFitTiles(); renderNav(); renderGrid(); renderFacebook();
     $("search").oninput = renderGrid;
     $("addBtn").onclick = add;
     $("qMinus").onclick = () => { $("pQty").value = qty() - 1 || 1; renderProduct(); };

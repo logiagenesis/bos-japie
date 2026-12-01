@@ -285,3 +285,15 @@ h1{font-size:clamp(2.5rem,11vw,4.6rem);line-height:.98}
 .cookie-bar .btn-line{color:var(--paper);border-color:var(--paper)}
 .cookie-bar .btn-ink{background:var(--paper);color:var(--ink);border-color:var(--paper)}
 @media (min-width:700px){.cookie-bar{left:auto;right:1.2rem;bottom:1.2rem;max-width:420px}}
+
+/* Latest from Facebook */
+.fbfeed{padding:2.2rem var(--pad);border-top:1px solid var(--line)}
+.fb-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.fb-head .btn{white-space:nowrap;flex:0 0 auto}
+.fb-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.fb-post{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.fb-img{display:block;aspect-ratio:1;background:#fff}
+.fb-img img{width:100%;height:100%;object-fit:contain}
+.fb-meta{padding:.55rem .75rem 0;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--olive)}
+.fb-text{margin:.2rem .75rem .75rem;font-size:.85rem;line-height:1.35;max-height:4.05em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media (min-width:700px){.fbfeed{max-width:1240px;margin:0 auto}.fb-grid{grid-template-columns:repeat(4,1fr);gap:1.1rem}}

@@ -1,26 +1,57 @@
-# Publishes the site/ folder as a GitHub Pages preview on every push to main.
-# Needs: repo Settings > Pages > Source = "GitHub Actions".
-# The PHP checkout does not run on GitHub Pages (static hosting); browsing, cart and audit page do.
+# Publishes the site/ folder as a GitHub Pages preview on every push to main,
+# and 3 times a day refreshes the "Latest from Facebook" section first.
+# Needs: repo Settings > Pages > Source = "GitHub Actions",
+#        and secret APIFY_TOKEN (Settings > Secrets and variables > Actions) for the Facebook refresh.
+# If the Facebook refresh fails, the run is marked failed (GitHub emails the repo owner) but the site still deploys
+# with the last good feed.
 name: Preview on GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "5 4,10,16 * * *"   # 06:05, 12:05 and 18:05 South African time
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
+  facebook:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    outputs:
+      ok: ${{ steps.fetch.outcome }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - id: fetch
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: python3 tools/fetch_facebook.py
+      - name: Save the new feed to the repo
+        if: steps.fetch.outcome == 'success'
+        run: |
+          git config user.name "bos-japie-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add site/assets/facebook.json site/img/fb
+          git diff --cached --quiet || (git commit -m "Facebook feed refresh [skip ci]" && git push)
   deploy:
+    needs: facebook
+    if: always()
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
