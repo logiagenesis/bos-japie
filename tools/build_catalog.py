@@ -70,7 +70,8 @@ def main():
     mpath = ROOT / "tools/mockup/mockups.json"
     mockups = json.loads(mpath.read_text(encoding="utf-8")) if mpath.exists() else {}
     # Every shirt is printed to order, so every design is shown the same way: the owner's artwork on a blank shirt.
-    active_designs = set(mockups)
+    rej = json.loads((ROOT / 'tools/mockup/rejected.json').read_text()) if (ROOT / 'tools/mockup/rejected.json').exists() else {}
+    active_designs = set(mockups) - {k for k in rej if not k.startswith('_')}
     design_photos = OrderedDict()
     for (dc, lc, cc), m in verified.items():
         for p in m["photos"]:

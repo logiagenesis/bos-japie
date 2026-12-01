@@ -57,7 +57,8 @@ mock = json.loads((ROOT / "tools/mockup/mockups.json").read_text(encoding="utf-8
 lines = {l["code"]: l for l in cat["lines"]}
 active = [d for d in cat["designs"] if d["active"]]
 ok(len(cat["designs"]) == len(ref), "Catalogue design count differs from sheet")
-ok({d["code"] for d in active} == set(mock), "Live designs differ from the artwork list")
+rej = {k for k in json.loads((ROOT / "tools/mockup/rejected.json").read_text()) if not k.startswith("_")}
+ok({d["code"] for d in active} == set(mock) - rej, "Live designs differ from the artwork list minus rejected")
 expected_skus = {}
 for d in cat["designs"]:
     ok(d["name"] == ref[d["code"]][0], f"{d['code']}: name {d['name']} vs sheet {ref[d['code']][0]}")

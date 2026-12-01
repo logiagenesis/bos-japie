@@ -69,6 +69,7 @@
     $("shopCount").textContent = `${list.length} design${list.length === 1 ? "" : "s"}`;
     if (!list.length) { $("grid").innerHTML = `<p class="empty">No designs match "${esc(q)}".</p>`; return; }
     const numOf = {}; active().forEach((d, n) => (numOf[d.code] = n + 1));
+    const hc = document.querySelector(".hero-img figcaption span"); if (hc && numOf.SPRI) hc.textContent = "No. " + String(numOf.SPRI).padStart(2, "0");
     $("grid").innerHTML = list.map((d, i) => {
       const o = optsFor(d, fit);
       const prices = [...new Set(o.map((x) => lines[x.line].price))].sort((x, y) => x - y);
