@@ -16,6 +16,17 @@ return [
     // Sender address. Must be a mailbox on the hosting domain or mail may be rejected as spam.
     'from_email'          => 'orders@REPLACE.example.co.za',
 
+    // Outgoing mail through the hosting mailbox (free with the cPanel hosting; much better delivery than PHP mail()).
+    // cPanel > Email Accounts > (mailbox) > Connect Devices shows these values. Leave smtp_host empty to use PHP mail().
+    'smtp_host'           => '',            // e.g. mail.bos-japie.co.za
+    'smtp_port'           => 465,
+    'smtp_secure'         => 'ssl',         // 'ssl' for 465, 'tls' for 587
+    'smtp_user'           => '',            // the full mailbox address, same as from_email
+    'smtp_pass'           => '',
+
+    // Where "Create your own design" requests (with the uploaded images) are emailed.
+    'custom_email'        => 'info@bos-japie.co.za',
+
     // Delivery charge in cents. R99 / free from R1,000 matches the DRAFT delivery page. CONFIRM WITH THE CLIENT.
     'delivery_fee'        => 9900,
     // Free delivery from this subtotal in cents (0 = never free).
