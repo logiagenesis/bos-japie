@@ -539,8 +539,8 @@ main{overflow-x:clip}
 @media (min-width:900px){
   .hero{position:relative}
   .hero-copy::before{display:none}
-  .hero::before{content:"";position:absolute;z-index:-1;width:376px;aspect-ratio:1;left:calc(var(--pad) - 300px);top:0px;
-    background:url(../img/brand/logo-mark-bw.webp) center/contain no-repeat;opacity:.1;transform:rotate(-12deg);pointer-events:none}
+  .hero::before{content:"";position:absolute;z-index:-1;width:376px;aspect-ratio:1;left:calc(var(--pad) - 300px);top:28px;
+    background:url(../img/brand/logo-mark-bw.webp) center/contain no-repeat;opacity:.1;transform:rotate(-17deg);pointer-events:none}
 }
 
 /* the round logo is desktop only; phones and tablets keep just the buffalo */
