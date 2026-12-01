@@ -9,7 +9,7 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   // Swatch colours = fabric colour as it appears in the product photos (tools/recolour/targets.py).
   const SWATCH = { GGM: "#635b64", GRM: "#bbbbc1", RBM: "#2d74b3", OLI: "#666d57", OAT: "#b4aaa3", WHT: "#e8e8ea", STO: "#b7b29f", MIL: "#676b59", IVO: "#e2dbca", TEA: "#28767e", SAG: "#96a080", TOB: "#8c5c37", DPK: "#c09294", PBL: "#96b4cf", PNK: "#d48aaa" };
-  const FIT_BLURB = { MEN: "Melange, 185gsm", UNI: "Classic, 165gsm", FEM: "Ladies cut, 165gsm", KID: "Ages 1 to 14, 145gsm" };
+  const FIT_BLURB = { MEN: "Melange · 185 gsm", UNI: "Classic · 165 gsm", FEM: "Ladies cut · 165 gsm", KID: "Ages 1–14 · 145 gsm" };
 
   let catalog, lines = {}, fit = "ALL", settings = { deliveryFee: 9900, freeDeliveryFrom: 100000 };
   let cur = null, sel = {}, lastFocus = null;
@@ -17,7 +17,7 @@
   let mem = [];
   const loadCart = () => { try { return JSON.parse(localStorage.getItem("bj_cart") || "[]"); } catch (e) { return mem; } };
   const saveCart = (c) => { mem = c; try { localStorage.setItem("bj_cart", JSON.stringify(c)); } catch (e) {} count(); };
-  const count = () => { const n = loadCart().reduce((s, l) => s + l.qty, 0); $("cartCount").textContent = n; $("cartCount").hidden = !n; };
+  const count = () => { const n = loadCart().reduce((s, l) => s + l.qty, 0); $("cartCount").textContent = n; $("cartBtn").classList.toggle("has", n > 0); };
 
   const active = () => catalog.designs.filter((d) => d.active);
   const track = (n, p) => { try { window.bjTrack && window.bjTrack(n, p); } catch (e) {} };
@@ -47,8 +47,9 @@
   function renderFitTiles() {
     $("fitTiles").innerHTML = catalog.lines.map((l) => {
       const cols = lineColours(l.code).map(([c]) => c);
-      return `<button class="fit-tile" data-f="${l.code}"><b>${esc(l.name)}</b><small>${esc(FIT_BLURB[l.code] || l.gsm)} · ${R(l.price)}</small>
-        <span class="dots">${dotsHtml(cols, 8)}</span><small>${cols.length} colours</small></button>`;
+      const sz = [...new Set(catalog.designs.filter((d) => d.active).flatMap((d) => d.options.filter((o) => o.line === l.code).flatMap((o) => o.sizes)))];
+      const range = sz.length ? `${sz[0]}–${sz[sz.length - 1]}` : "";
+      return `<button class="fit-tile" data-f="${l.code}"><span class="ft-name">${esc(l.name)}</span><span class="ft-meta">${esc(FIT_BLURB[l.code] || l.gsm)}<br>${cols.length} colours · ${esc(range)}</span><span class="ft-price">${R(l.price)}<i aria-hidden="true">→</i></span></button>`;
     }).join("");
     $("fitTiles").querySelectorAll("button").forEach((b) => (b.onclick = () => { setFit(b.dataset.f); $("shop").scrollIntoView(); }));
   }
@@ -67,13 +68,14 @@
     $("shopTitle").textContent = fit === "ALL" ? "All designs" : `${lines[fit].name} T-shirts`;
     $("shopCount").textContent = `${list.length} design${list.length === 1 ? "" : "s"}`;
     if (!list.length) { $("grid").innerHTML = `<p class="empty">No designs match "${esc(q)}".</p>`; return; }
+    const numOf = {}; active().forEach((d, n) => (numOf[d.code] = n + 1));
     $("grid").innerHTML = list.map((d, i) => {
       const o = optsFor(d, fit);
       const prices = [...new Set(o.map((x) => lines[x.line].price))].sort((x, y) => x - y);
       const def = o.find((x) => x.line === d.mockup.line && x.colour === d.mockup.colour) || o[0];
       const priceTxt = prices.length > 1 ? `${R(prices[0])} – ${R(prices[prices.length - 1])}` : R(prices[0]);
       return `<a class="card" href="t-shirts/${d.slug}.html" data-c="${d.code}"><div class="ph"><img ${i > 3 ? 'loading="lazy"' : ""} decoding="async" width="520" height="520" src="${esc(def.image)}" alt="${esc(d.name)} T-shirt"></div>
-        <h3>${esc(d.name)}</h3><p class="sub">${esc(d.subject)}</p><p class="pr">${priceTxt}</p></a>`;
+        <p class="no">No. ${String(numOf[d.code]).padStart(2, "0")}</p><div class="nm"><h3>${esc(d.name)}</h3><p class="pr">${priceTxt}</p></div>${d.subject.toLowerCase() !== d.name.toLowerCase() ? `<p class="sub">${esc(d.subject)}</p>` : ""}</a>`;
     }).join("");
     $("grid").querySelectorAll(".card").forEach((b) => (b.onclick = (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); open(b.dataset.c, b); }));
     track("view_item_list", { item_list_name: $("shopTitle").textContent, items: list.slice(0, 20).map((d) => ({ item_id: d.code, item_name: d.name })) });
@@ -199,7 +201,7 @@
       $("fbGrid").innerHTML = f.posts.slice(0, 3).map((p) => {
         const t = (p.text || "").replace(/\s+/g, " ").trim();
         return `<a class="fb-post" href="${esc(p.url)}" rel="noopener" target="_blank"><span class="fb-img"><img src="${esc(p.img)}" alt="" loading="lazy" decoding="async" onload="var r=this.naturalWidth/this.naturalHeight;if(r>0.8&&r<1.25)this.parentNode.classList.add('photo')"></span>
-          <span class="fb-meta">${esc(fmt.format(new Date(p.time)))}</span><span class="fb-text">${esc(t || "New on our Facebook page")}</span></a>`;
+          <span class="fb-meta">${esc(fmt.format(new Date(p.time)))}</span><span class="fb-text">${esc(t || "View the post on Facebook")}</span></a>`;
       }).join("");
       $("fbFeed").hidden = false;
     } catch (e) {}
