@@ -32,13 +32,13 @@
   // Previews: blank shirt in the chosen colour + the owner's artwork, multiplied like ink on fabric.
   const loadImg = (src) => new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = src; });
   const mockCache = {};
-  function mockupURL(d, colour) {
-    const k = d.code + "-" + colour;
-    if (!mockCache[k]) mockCache[k] = Promise.all([loadImg(`img/blank/${colour}.jpg`), loadImg(d.mockup.art)]).then(([base, art]) => {
+  function mockupURL(d, line, colour) {
+    const k = d.code + "-" + line + "-" + colour;
+    if (!mockCache[k]) mockCache[k] = Promise.all([loadImg(`img/blank/${line}/${colour}.jpg`), loadImg(d.mockup.art)]).then(([base, art]) => {
       const c = document.createElement("canvas"); c.width = base.naturalWidth; c.height = base.naturalHeight;
       const x = c.getContext("2d"); x.drawImage(base, 0, 0);
       x.globalCompositeOperation = "multiply";
-      const [bx, by, bw, bh] = d.mockup.box; x.drawImage(art, bx, by, bw, bh);
+      const [bx, by, bw, bh] = d.mockup.boxes[line]; x.drawImage(art, bx, by, bw, bh);
       return c.toDataURL("image/jpeg", 0.88);
     });
     return mockCache[k];
@@ -92,7 +92,7 @@
     main.innerHTML = `<img src="${esc(o.image)}" alt="${esc(alt)}" width="1200" height="1200">`;
     $("pThumbs").innerHTML = "";
     $("pPhotoNote").textContent = `Printed to order. This is a preview of the ${cur.name} print on a ${lines[o.line].name} ${o.colourName} shirt; the real print may differ slightly in size and position.`;
-    mockupURL(cur, o.colour).then((url) => {
+    mockupURL(cur, o.line, o.colour).then((url) => {
       if (sel.colour !== o.colour || sel.line !== o.line) return;
       main.innerHTML = `<img src="${url}" alt="${esc(alt)}" width="1200" height="1200">`;
     }).catch(() => {});

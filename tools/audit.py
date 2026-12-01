@@ -84,10 +84,12 @@ for d in cat["designs"]:
         ok((SITE / f).exists(), f"Missing {f}")
     ok((SITE / mk["image"]).exists() and Image.open(SITE / mk["image"]).size == (1200, 1200), f"{mk['image']} is not 1200x1200")
     ok((mk["line"], mk["colour"]) in cat_opts, f"{d['code']}: default colour not sold in that fit")
-    x, y, w, h = mk["box"]
-    ok(0 < x and x + w < 1200 and 0 < y and y + h < 1200, f"{d['code']}: print box outside picture")
-for code in {o["colour"] for d in active for o in d["options"]}:
-    ok((SITE / f"img/blank/{code}.jpg").exists(), f"Missing blank shirt {code}")
+    for line in {o["line"] for o in d["options"]}:
+        ok(line in mk["boxes"], f"{d['code']}: no print box for {line}")
+        x, y, w, h = mk["boxes"].get(line, [0, 0, 0, 0])
+        ok(0 < x and x + w < 1200 and 0 < y and y + h < 1200, f"{d['code']}: {line} print box outside picture")
+for line, code in {(o["line"], o["colour"]) for d in active for o in d["options"]}:
+    ok((SITE / f"img/blank/{line}/{code}.jpg").exists(), f"Missing blank shirt {line}/{code}")
 for l in cat["lines"]:
     prices = {x["cents"] for x in sheet.values() if x["line"] == l["code"]}
     ok(prices == {l["price"]}, f"Line {l['code']} price {l['price']} vs sheet {prices}")

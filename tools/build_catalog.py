@@ -100,7 +100,7 @@ def main():
         if d["active"]:
             opt = d["options"].setdefault(f"{line_code}-{colour_code}", {
                 "line": line_code, "colour": colour_code, "colourName": colour_name,
-                "image": f"img/mockup/{design_code}-{colour_code}-sm.jpg", "sizes": []})
+                "image": f"img/mockup/{design_code}-{line_code}-{colour_code}-sm.jpg", "sizes": []})
             opt["sizes"].append(size)
             skus[sku] = cents
             ws.cell(r, col_status, "Active").fill = green
@@ -128,7 +128,7 @@ def main():
                  "active": d["active"], "options": opts}
         if d["code"] in mockups:
             mk = mockups[d["code"]]
-            entry["mockup"] = {"art": f"img/art/{d['code']}.jpg", "box": mk["box"], "image": f"img/mockup/{d['code']}.jpg",
+            entry["mockup"] = {"art": f"img/art/{d['code']}.jpg", "boxes": mk["boxes"], "image": f"img/mockup/{d['code']}.jpg",
                                "line": mk["default"]["line"], "colour": mk["default"]["colour"], "fbPhoto": mk["fb_photo"]}
         out_designs.append(entry)
 

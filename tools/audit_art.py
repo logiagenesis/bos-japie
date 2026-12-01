@@ -10,7 +10,7 @@ rows = []
 out = Path("/tmp/sheets"); out.mkdir(exist_ok=True)
 for n, d in enumerate(act, 1):
     a = Image.open(ROOT / "site" / d["mockup"]["art"]).convert("L"); g = np.asarray(a, float)
-    h, w = g.shape; box = d["mockup"]["box"]
+    h, w = g.shape; box = d["mockup"]["boxes"][d["mockup"]["line"]]
     edge = np.concatenate([g[:8].ravel(), g[-8:].ravel(), g[:, :8].ravel(), g[:, -8:].ravel()])
     ink = (g < 100).mean(); mid = ((g >= 60) & (g < 215)).mean(); haze = ((g >= 215) & (g < 245)).mean()
     lap = np.asarray(a.filter(ImageFilter.FIND_EDGES), float).mean()
@@ -27,7 +27,7 @@ def sheet(kind, items, idx):
         if kind == "art":
             t = Image.open(ROOT / "site" / d["mockup"]["art"]).convert("RGB"); t.thumbnail((S - 10, S - 10))
         else:
-            m = Image.open(ROOT / "site" / d["mockup"]["image"]).convert("RGB"); bx, by, bw, bh = d["mockup"]["box"]
+            m = Image.open(ROOT / "site" / d["mockup"]["image"]).convert("RGB"); bx, by, bw, bh = d["mockup"]["boxes"][d["mockup"]["line"]]
             t = m.crop((bx - 20, by - 20, bx + bw + 20, by + bh + 20)); t.thumbnail((S - 10, S - 10))
         im.paste(t, (x + 5, y + 5)); dr.text((x + 6, y + S + 4), f"{rows[act.index(d)]['no']:02d} {d['code']} {d['name']}", fill="black", font=font)
     im.save(out / f"{kind}_{idx}.png")
