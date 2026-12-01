@@ -3,55 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bos-Japie | Die Bos Roep!</title>
-<meta name="description" content="Original South African wildlife T-shirts for men, ladies and kids. Printed to order and couriered across South Africa.">
+<title>Bos-Japie | Wildlife T-shirts · Die Bos Roep!</title>
+<meta name="description" content="Original South African wildlife T-shirts for men, ladies and kids. Printed to order in Pretoria and couriered nationwide.">
+<link rel="icon" href="img/brand/logo.png">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<div class="announce">Printed to order in Pretoria · Nationwide courier · WhatsApp <a href="https://wa.me/27631478128">063 147 8128</a></div>
 <header class="top">
-  <a class="brand" href="./">Bos-Japie <span>Die Bos Roep!</span></a>
+  <a class="brand" href="./"><img src="img/brand/logo.png" alt="Bos-Japie"><span>Bos-Japie</span></a>
+  <nav class="fits" id="fitNav" aria-label="Shop by fit"></nav>
   <button class="cart-btn" id="cartBtn" aria-label="Open cart">Cart <span id="cartCount">0</span></button>
 </header>
 
 <section class="hero">
-  <h1>The bush is calling. Go wear the wild.</h1>
-  <p>Original South African wildlife designs, printed to order and couriered to your door.</p>
+  <div class="hero-text">
+    <p class="kicker">Die Bos Roep!</p>
+    <h1>Wildlife you can wear.</h1>
+    <p class="lede">Hand-drawn South African animals on soft cotton tees. Every shirt is printed to order and couriered to your door.</p>
+    <a class="btn btn-dark" href="#shop">Shop the collection</a>
+  </div>
+  <div class="hero-img" id="heroImg"></div>
 </section>
 
-<section class="filters">
-  <input id="search" type="search" placeholder="Search designs, e.g. Koedoe or kudu">
-  <div class="line-tabs" id="lineTabs"></div>
+<section id="shop" class="shop">
+  <div class="shop-head">
+    <h2 id="shopTitle">All designs</h2>
+    <input id="search" type="search" placeholder="Search: Renoster, rhino, Leeu…" aria-label="Search designs">
+  </div>
+  <div id="grid" class="grid" aria-live="polite"></div>
 </section>
 
-<main id="grid" class="grid" aria-live="polite"></main>
+<section class="usp">
+  <div><strong>Original artwork</strong><span>Every animal is drawn for Bos-Japie.</span></div>
+  <div><strong>Printed to order</strong><span>Your shirt is made when you order it.</span></div>
+  <div><strong>Secure card payment</strong><span>Paid on Yoco's secure page.</span></div>
+  <div><strong>Custom &amp; bulk</strong><span><a href="https://wa.me/27631478128">WhatsApp us</a> for team or event shirts.</span></div>
+</section>
 
 <footer class="foot">
-  <p>Questions, custom printing or bulk orders: <a href="mailto:info@bos-japie.co.za">info@bos-japie.co.za</a> · <a href="https://wa.me/27631478128">WhatsApp 063 147 8128</a></p>
+  <img src="img/brand/logo.png" alt="" class="foot-logo">
+  <p>Bos-Japie · Pretoria · <a href="mailto:info@bos-japie.co.za">info@bos-japie.co.za</a> · <a href="https://wa.me/27631478128">063 147 8128</a> · <a href="https://www.facebook.com/bosjapie">Facebook</a></p>
   <p><a href="terms.html">Terms, delivery &amp; returns</a> · <a href="privacy.html">Privacy</a></p>
 </footer>
 
-<!-- Product dialog -->
 <dialog id="productDlg" class="dlg">
-  <form method="dialog" class="dlg-inner" id="productForm">
-    <button class="x" value="close" aria-label="Close">×</button>
-    <div class="dlg-img" id="pImg"></div>
-    <div class="dlg-body">
-      <h2 id="pName"></h2>
-      <p class="muted" id="pSubject"></p>
-      <label>Fit <select id="pLine"></select></label>
-      <label>Colour <select id="pColour"></select></label>
-      <label>Size <select id="pSize"></select></label>
-      <label>Quantity <input id="pQty" type="number" min="1" max="50" value="1"></label>
-      <p class="price" id="pPrice"></p>
-      <p class="muted small" id="pGsm"></p>
-      <button type="button" class="btn" id="addBtn">Add to cart</button>
+  <div class="pd">
+    <button class="x" id="pClose" aria-label="Close">×</button>
+    <div class="pd-media">
+      <div class="pd-main" id="pMain"></div>
+      <div class="pd-thumbs" id="pThumbs"></div>
     </div>
-  </form>
+    <div class="pd-info">
+      <p class="kicker" id="pSubject"></p>
+      <h2 id="pName"></h2>
+      <p class="price" id="pPrice"></p>
+      <div class="opt"><span class="opt-label">Fit</span><div class="chips" id="pFit"></div></div>
+      <div class="opt"><span class="opt-label">Colour: <b id="pColourName"></b></span><div class="chips" id="pColour"></div></div>
+      <div class="opt"><span class="opt-label">Size</span><div class="chips" id="pSize"></div></div>
+      <div class="qty-row">
+        <label class="qty">Qty <input id="pQty" type="number" min="1" max="50" value="1"></label>
+        <button type="button" class="btn btn-dark grow" id="addBtn">Add to cart</button>
+      </div>
+      <p class="desc" id="pDesc"></p>
+      <ul class="facts" id="pFacts"></ul>
+    </div>
+  </div>
 </dialog>
 
-<!-- Cart / checkout dialog -->
-<dialog id="cartDlg" class="dlg">
-  <div class="dlg-inner cart">
+<dialog id="cartDlg" class="dlg dlg-side">
+  <div class="cart">
     <button class="x" id="cartClose" aria-label="Close">×</button>
     <h2>Your cart</h2>
     <div id="cartLines"></div>
@@ -62,13 +83,12 @@
       <input name="email" type="email" placeholder="Email" required autocomplete="email">
       <input name="phone" type="tel" placeholder="Cell number" required autocomplete="tel">
       <input name="address" placeholder="Street address" required autocomplete="street-address">
-      <input name="suburb" placeholder="Suburb" required>
-      <input name="city" placeholder="City / Town" required autocomplete="address-level2">
+      <div class="two"><input name="suburb" placeholder="Suburb" required><input name="city" placeholder="City / Town" required autocomplete="address-level2"></div>
       <input name="postcode" placeholder="Postal code" required autocomplete="postal-code" pattern="[0-9]{4}">
       <textarea name="notes" placeholder="Order notes (optional)"></textarea>
       <label class="tick"><input type="checkbox" required> I accept the <a href="terms.html" target="_blank">terms</a></label>
-      <button class="btn" id="payBtn" type="submit">Pay securely with card</button>
-      <p class="muted small">You will be sent to Yoco's secure payment page. Card details never touch this website.</p>
+      <button class="btn btn-dark" id="payBtn" type="submit">Pay securely with card</button>
+      <p class="small muted">You'll be sent to Yoco's secure payment page. Card details never touch this website.</p>
       <p class="err" id="checkoutErr"></p>
     </form>
   </div>

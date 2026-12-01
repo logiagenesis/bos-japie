@@ -1,0 +1,404 @@
+{
+  "_note": "Verified photo-to-product matches. A design/fit/colour is only sellable on the shop if it appears here. 'photo' numbers are rows in 'Facebook photos index (302 images).csv'. Design is confirmed by the name printed under the animal on the shirt. Colour evidence: 'label' = the photo itself is captioned with the colour name; 'matched to #N' = same garment as a captioned photo #N.",
+  "matches": [
+    {
+      "design": "MEER",
+      "line": "KID",
+      "colour": "PNK",
+      "photos": [
+        241
+      ],
+      "colour_evidence": "kids pink tee on girl; Kids line only has one pink (PNK)"
+    },
+    {
+      "design": "WILD",
+      "line": "MEN",
+      "colour": "GRM",
+      "photos": [
+        242
+      ],
+      "colour_evidence": "matched to #277 (#GREY MELANGE)"
+    },
+    {
+      "design": "WILD",
+      "line": "KID",
+      "colour": "GRM",
+      "photos": [
+        242
+      ],
+      "colour_evidence": "boy wears same grey melange"
+    },
+    {
+      "design": "SPRI",
+      "line": "UNI",
+      "colour": "STO",
+      "photos": [
+        297,
+        280,
+        273
+      ],
+      "colour_evidence": "label #STONE on #273"
+    },
+    {
+      "design": "SPRI",
+      "line": "KID",
+      "colour": "STO",
+      "photos": [
+        243
+      ],
+      "colour_evidence": "boy wears same stone as adult tee; matched to #273"
+    },
+    {
+      "design": "KOED",
+      "line": "UNI",
+      "colour": "OLI",
+      "photos": [
+        244
+      ],
+      "colour_evidence": "matched to #279 (#OLIVE)"
+    },
+    {
+      "design": "KOED",
+      "line": "KID",
+      "colour": "OLI",
+      "photos": [
+        244
+      ],
+      "colour_evidence": "boy wears same olive"
+    },
+    {
+      "design": "BLOA",
+      "line": "MEN",
+      "colour": "GRM",
+      "photos": [
+        277,
+        284
+      ],
+      "colour_evidence": "label #GREY MELANGE on #277"
+    },
+    {
+      "design": "BLOA",
+      "line": "FEM",
+      "colour": "GRM",
+      "photos": [
+        245
+      ],
+      "colour_evidence": "ladies cut (Bos-Meisie neck print), grey melange matched to #277"
+    },
+    {
+      "design": "DASS",
+      "line": "FEM",
+      "colour": "WHT",
+      "photos": [
+        246
+      ],
+      "colour_evidence": "ladies cut (Bos-Meisie neck print), white"
+    },
+    {
+      "design": "VLVA",
+      "line": "FEM",
+      "colour": "OLI",
+      "photos": [
+        247
+      ],
+      "colour_evidence": "ladies cut (Bos-Meisie neck print), olive matched to #279"
+    },
+    {
+      "design": "IETE",
+      "line": "FEM",
+      "colour": "OLI",
+      "photos": [
+        281
+      ],
+      "colour_evidence": "ladies cut on woman, olive matched to #279; print matches Ietermagog artwork (#114)"
+    },
+    {
+      "design": "RATE",
+      "line": "UNI",
+      "colour": "WHT",
+      "photos": [
+        249
+      ],
+      "colour_evidence": "white, matched to #278 (#WHITE)"
+    },
+    {
+      "design": "RATE",
+      "line": "MEN",
+      "colour": "RBM",
+      "photos": [
+        275
+      ],
+      "colour_evidence": "label #ROYAL MELANGE"
+    },
+    {
+      "design": "RATE",
+      "line": "MEN",
+      "colour": "GRM",
+      "photos": [
+        298
+      ],
+      "colour_evidence": "matched to #277 (#GREY MELANGE)"
+    },
+    {
+      "design": "BLWB",
+      "line": "MEN",
+      "colour": "RBM",
+      "photos": [
+        250
+      ],
+      "colour_evidence": "matched to #275 (#ROYAL MELANGE)"
+    },
+    {
+      "design": "BOSV",
+      "line": "MEN",
+      "colour": "OAT",
+      "photos": [
+        251
+      ],
+      "colour_evidence": "matched to #272 (#OATMEAL MELANGE)"
+    },
+    {
+      "design": "RENO",
+      "line": "UNI",
+      "colour": "OLI",
+      "photos": [
+        252,
+        279
+      ],
+      "colour_evidence": "label #OLIVE on #279"
+    },
+    {
+      "design": "OLIF",
+      "line": "MEN",
+      "colour": "GRM",
+      "photos": [
+        253
+      ],
+      "colour_evidence": "matched to #277 (#GREY MELANGE)"
+    },
+    {
+      "design": "BUFF",
+      "line": "UNI",
+      "colour": "STO",
+      "photos": [
+        254
+      ],
+      "colour_evidence": "matched to #273 (#STONE)"
+    },
+    {
+      "design": "LUIP",
+      "line": "MEN",
+      "colour": "MIL",
+      "photos": [
+        255
+      ],
+      "colour_evidence": "matched to #276 (#MILITARY MELANGE)"
+    },
+    {
+      "design": "LEEU",
+      "line": "MEN",
+      "colour": "GGM",
+      "photos": [
+        256
+      ],
+      "colour_evidence": "matched to #274 (#GRAPHITE GREY MELANGE)"
+    },
+    {
+      "design": "HIEN",
+      "line": "MEN",
+      "colour": "OAT",
+      "photos": [
+        292,
+        272
+      ],
+      "colour_evidence": "label #OATMEAL MELANGE on #272"
+    },
+    {
+      "design": "AARD",
+      "line": "MEN",
+      "colour": "GGM",
+      "photos": [
+        291,
+        274
+      ],
+      "colour_evidence": "label #GRAPHITE GREY MELANGE on #274"
+    },
+    {
+      "design": "SWWB",
+      "line": "MEN",
+      "colour": "MIL",
+      "photos": [
+        296,
+        276
+      ],
+      "colour_evidence": "label #MILITARY MELANGE on #276"
+    },
+    {
+      "design": "NGUN",
+      "line": "UNI",
+      "colour": "WHT",
+      "photos": [
+        278
+      ],
+      "colour_evidence": "label #WHITE"
+    },
+    {
+      "design": "BOBB",
+      "line": "MEN",
+      "colour": "RBM",
+      "photos": [
+        293
+      ],
+      "colour_evidence": "matched to #275 (#ROYAL MELANGE)"
+    },
+    {
+      "design": "BROM",
+      "line": "UNI",
+      "colour": "OLI",
+      "photos": [
+        294
+      ],
+      "colour_evidence": "matched to #279 (#OLIVE)"
+    },
+    {
+      "design": "SEKR",
+      "line": "UNI",
+      "colour": "WHT",
+      "photos": [
+        295
+      ],
+      "colour_evidence": "matched to #278 (#WHITE)"
+    },
+    {
+      "design": "BRAH",
+      "line": "UNI",
+      "colour": "OLI",
+      "photos": [
+        301
+      ],
+      "colour_evidence": "matched to #279 (#OLIVE)"
+    },
+    {
+      "design": "SIMM",
+      "line": "MEN",
+      "colour": "GRM",
+      "photos": [
+        302
+      ],
+      "colour_evidence": "matched to #277 (#GREY MELANGE)"
+    }
+  ],
+  "not_used": [
+    {
+      "photos": [
+        248
+      ],
+      "design": "NAGA",
+      "reason": "Ladies tee is tan/sand. Ladies line colours are Stone, White, Olive, Grey Melange; tan does not clearly match Stone. Needs owner confirmation."
+    },
+    {
+      "photos": [
+        285
+      ],
+      "design": "BUFF",
+      "reason": "Ladies tee is tan/sand, same issue as #248."
+    },
+    {
+      "photos": [
+        241
+      ],
+      "design": "MEER",
+      "reason": "Adult tee in this photo is bright pink; adult range only has Dusky Pink. Used for Kids Pink only."
+    },
+    {
+      "photos": [
+        282,
+        283
+      ],
+      "reason": "Two different products in one photo."
+    },
+    {
+      "photos": [
+        5,
+        17,
+        24,
+        27,
+        29,
+        31,
+        33,
+        44,
+        59,
+        60,
+        62,
+        63,
+        64,
+        65,
+        69,
+        142,
+        144,
+        146,
+        147,
+        149,
+        150,
+        151,
+        156,
+        158,
+        159,
+        162,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        188,
+        189,
+        190,
+        191,
+        192,
+        195,
+        197,
+        198,
+        199,
+        200,
+        202,
+        216,
+        217,
+        220,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        232,
+        235,
+        236,
+        238,
+        239,
+        240,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        287,
+        288,
+        289
+      ],
+      "reason": "Lifestyle/model photos with outdoor lighting. Shirt colour cannot be matched to a sheet colour without guessing. Kept as candidates for a second pass with the owner."
+    }
+  ]
+}

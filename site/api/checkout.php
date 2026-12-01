@@ -27,11 +27,10 @@ if (!filter_var($customer['email'], FILTER_VALIDATE_EMAIL)) { bj_json(['error' =
 $skus = json_decode((string) file_get_contents(__DIR__ . '/skus.json'), true);
 $catalog = json_decode((string) file_get_contents(dirname(__DIR__) . '/assets/catalog.json'), true);
 $designNames = array_column($catalog['designs'], 'name', 'code');
-$lineNames = [];
+$lineNames = array_column($catalog['lines'], 'name', 'code');
 $colourNames = [];
-foreach ($catalog['lines'] as $l) {
-    $lineNames[$l['code']] = $l['name'];
-    foreach ($l['colours'] as $c) { $colourNames[$c['code']] = $c['name']; }
+foreach ($catalog['designs'] as $d) {
+    foreach ($d['options'] as $o) { $colourNames[$o['colour']] = $o['colourName']; }
 }
 
 $items = [];
