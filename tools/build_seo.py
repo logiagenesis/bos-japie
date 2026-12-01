@@ -29,16 +29,11 @@ ACTIVE = [d for d in cat["designs"] if d["active"]]
 
 
 def main_image(d):
-    for o in d["options"]:
-        if o["images"]:
-            return o["images"][0], o
-    if d.get("mockup"):
-        mk = d["mockup"]
-        return mk["image"], next(o for o in d["options"] if o["line"] == mk["line"] and o["colour"] == mk["colour"])
-    return d["photos"][0]["src"], d["options"][0]
+    mk = d["mockup"]
+    return mk["image"], next(o for o in d["options"] if o["line"] == mk["line"] and o["colour"] == mk["colour"])
 
 
-def seo_head(title, desc, path, image="img/products/fb297.jpg", kind="website", jsonld=None, noindex=False):
+def seo_head(title, desc, path, image="img/brand/hero.jpg", kind="website", jsonld=None, noindex=False):
     tags = [f'<link rel="canonical" href="{URL}/{path}">',
             f'<meta property="og:type" content="{kind}">', f'<meta property="og:site_name" content="Bos-Japie">',
             f'<meta property="og:title" content="{E(title)}">', f'<meta property="og:description" content="{E(desc)}">',
@@ -65,7 +60,7 @@ def inject(page, block):
 
 BIZ = CFG["business"]
 ORG = {"@context": "https://schema.org", "@type": "ClothingStore", "@id": f"{URL}/#store", "name": BIZ["name"],
-       "url": URL + "/", "logo": f"{URL}/img/brand/logo.png", "image": f"{URL}/img/products/fb297.jpg",
+       "url": URL + "/", "logo": f"{URL}/img/brand/logo.png", "image": f"{URL}/img/brand/hero.jpg",
        "telephone": BIZ["phone"], "email": BIZ["email"], "priceRange": "R260 - R355",
        "address": {"@type": "PostalAddress", "streetAddress": BIZ["street"], "addressLocality": BIZ["city"],
                    "postalCode": BIZ["postcode"], "addressRegion": BIZ["region"], "addressCountry": BIZ["country"]},
@@ -85,7 +80,7 @@ def product_page(d, others):
     subj = d["subject"]
     title = f"{d['name']} ({subj}) T-shirt | Bos-Japie" if subj.lower() != d["name"].lower() else f"{d['name']} T-shirt | Bos-Japie"
     desc = (f"Bos-Japie {d['name']} T-shirt: {subj.lower()} print on the front. Mens, unisex, ladies and kids fits, "
-            f"{len({o['colour'] for o in d['options']})} colours, from R{prices[0] // 100}. Printed to order, delivered in South Africa.")
+            f"{len({o['colour'] for o in d['options']})} colours, R{prices[0] // 100} to R{prices[-1] // 100}. Printed to order, delivered in South Africa.")
     path = f"t-shirts/{d['slug']}.html"
     pjson = {"@context": "https://schema.org", "@type": "Product", "name": f"{d['name']} T-shirt",
              "description": desc, "sku": d["code"], "image": [f"{URL}/{img}"], "brand": {"@type": "Brand", "name": "Bos-Japie"},
@@ -105,16 +100,15 @@ def product_page(d, others):
         sizes = cols[0]["sizes"]
         fits.append(f'<li><b>{E(l["name"])}</b> · R{l["price"] // 100} · {E(l["gsm"].replace("GSM", "gsm"))} · '
                     f'{E(", ".join(o["colourName"] for o in cols))} · sizes {E(sizes[0])} to {E(cols[-1]["sizes"][-1])}</li>')
-    note = ("Picture: a real photo of this shirt." if opt["images"] else
-            "Picture: a digital mock-up of Bos-Japie's own artwork on a blank shirt; it is not a photo.")
-    rel = "".join(f'<a class="rel" href="t-shirts/{o["slug"]}.html"><img src="{E(main_image(o)[0].replace(".jpg", "-sm.jpg"))}" alt="{E(o["name"])} T-shirt" width="520" height="520" loading="lazy"><span>{E(o["name"])}</span></a>' for o in others)
+    note = "Printed to order. Picture: a preview of the print on a blank shirt; the real print may differ slightly in size and position."
+    rel = "".join(f'<a class="rel" href="t-shirts/{o["slug"]}.html"><img src="{E(main_image(o)[1]["image"])}" alt="{E(o["name"])} T-shirt" width="520" height="520" loading="lazy"><span>{E(o["name"])}</span></a>' for o in others)
     body = f"""<nav class="crumbs" aria-label="Breadcrumb"><a href="./">Shop</a> › <span>{E(d['name'])} T-shirt</span></nav>
 <article class="prod">
   <figure class="prod-img"><img src="{E(img)}" alt="{E(d['name'])} T-shirt in {E(opt['colourName'])}" width="1200" height="1200"><figcaption>{E(note)}</figcaption></figure>
   <div class="prod-info">
     <p class="kicker">{E(subj)}</p>
     <h1>{E(d['name'])} T-shirt</h1>
-    <p class="price">{'From ' if len(prices) > 1 else ''}R{prices[0] // 100}</p>
+    <p class="price">R{prices[0] // 100}{f" – R{prices[-1] // 100}" if len(prices) > 1 else ""}</p>
     <p class="lead">Bos-Japie T-shirt with {'an' if subj[:1].lower() in 'aeiou' else 'a'} {E(subj.lower())} ({E(d['name'])}) print on the front. Choose your fit, colour and size; every shirt is printed to order.</p>
     <p><a class="btn btn-ink" href="./?d={E(d['code'])}">Choose fit, colour &amp; size</a></p>
     <h2>Fits and colours</h2>
@@ -133,20 +127,12 @@ def product_page(d, others):
 
 
 def merchant_feed():
-    """One item per design x fit x colour x size, only where the picture shows that exact colour
-    (real photo, colour preview of a real photo, or the mock-up's default colour)."""
+    """One item per design x fit x colour x size; every colour has its own preview picture."""
     items = []
     GENDER = {"MEN": ("male", "adult"), "UNI": ("unisex", "adult"), "FEM": ("female", "adult"), "KID": ("unisex", "kids")}
     for d in ACTIVE:
         for o in d["options"]:
-            if o["images"]:
-                img = o["images"][0]
-            elif o.get("preview"):
-                img = o["preview"]
-            elif d.get("mockup") and o["colour"] == d["mockup"]["colour"]:
-                img = d["mockup"]["image"]
-            else:
-                continue
+            img = o["image"]
             g, age = GENDER[o["line"]]
             L = LINES[o["line"]]
             for size in o["sizes"]:
@@ -179,7 +165,7 @@ def main():
         paths.append(product_page(d, others))
 
     pages = {
-        "index.html": ("Bos-Japie | South African wildlife T-shirts", "Original South African wildlife T-shirts by Bos-Japie, Pretoria. 68 animal designs, mens, unisex, ladies and kids fits, 15 colours. Printed to order, delivered nationwide.", "", [ORG, WEBSITE]),
+        "index.html": ("Bos-Japie | South African wildlife T-shirts", f"Original South African wildlife T-shirts by Bos-Japie, Pretoria. {len(ACTIVE)} animal designs, mens, unisex, ladies and kids fits, 15 colours. Printed to order, delivered nationwide.", "", [ORG, WEBSITE]),
         "options.html": ("Fits, colours & sizes | Bos-Japie", "Every Bos-Japie fit, all 15 garment colours and the sizes each fit comes in.", "options.html", None),
         "delivery.html": ("Delivery | Bos-Japie", "How long Bos-Japie orders take, what delivery costs and how tracking works.", "delivery.html", None),
         "returns.html": ("Returns & exchanges | Bos-Japie", "Returns, exchanges and refunds for Bos-Japie T-shirts.", "returns.html", None),

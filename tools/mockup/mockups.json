@@ -142,6 +142,45 @@
    "colour": "SAG"
   }
  },
+ "SIMM": {
+  "fb_photo": 52,
+  "box": [
+   458,
+   313,
+   285,
+   185
+  ],
+  "default": {
+   "line": "MEN",
+   "colour": "OAT"
+  }
+ },
+ "BRAH": {
+  "fb_photo": 53,
+  "box": [
+   458,
+   297,
+   285,
+   217
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "STO"
+  }
+ },
+ "NGUN": {
+  "fb_photo": 54,
+  "box": [
+   458,
+   300,
+   285,
+   210
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "OLI"
+  }
+ },
  "AFRI": {
   "fb_photo": 55,
   "box": [
@@ -152,7 +191,7 @@
   ],
   "default": {
    "line": "MEN",
-   "colour": "OAT"
+   "colour": "GRM"
   }
  },
  "BONS": {
@@ -165,7 +204,7 @@
   ],
   "default": {
    "line": "UNI",
-   "colour": "STO"
+   "colour": "WHT"
   }
  },
  "LUIP": {
@@ -178,7 +217,7 @@
   ],
   "default": {
    "line": "UNI",
-   "colour": "OLI"
+   "colour": "SAG"
   }
  },
  "KAPE": {
@@ -191,7 +230,7 @@
   ],
   "default": {
    "line": "MEN",
-   "colour": "GRM"
+   "colour": "OAT"
   }
  },
  "JAGL": {
@@ -204,7 +243,7 @@
   ],
   "default": {
    "line": "UNI",
-   "colour": "WHT"
+   "colour": "STO"
   }
  },
  "TARE": {
@@ -217,7 +256,7 @@
   ],
   "default": {
    "line": "UNI",
-   "colour": "SAG"
+   "colour": "OLI"
   }
  },
  "NJAL": {
@@ -230,7 +269,7 @@
   ],
   "default": {
    "line": "MEN",
-   "colour": "OAT"
+   "colour": "GRM"
   }
  },
  "WATE": {
@@ -243,7 +282,7 @@
   ],
   "default": {
    "line": "UNI",
-   "colour": "STO"
+   "colour": "WHT"
   }
  },
  "YSTE": {
@@ -256,7 +295,7 @@
   ],
   "default": {
    "line": "UNI",
-   "colour": "OLI"
+   "colour": "SAG"
   }
  },
  "VISA": {
@@ -269,7 +308,7 @@
   ],
   "default": {
    "line": "MEN",
-   "colour": "GRM"
+   "colour": "OAT"
   }
  },
  "VERK": {
@@ -282,7 +321,7 @@
   ],
   "default": {
    "line": "UNI",
-   "colour": "WHT"
+   "colour": "STO"
   }
  },
  "TIBO": {
@@ -295,7 +334,7 @@
   ],
   "default": {
    "line": "UNI",
-   "colour": "SAG"
+   "colour": "OLI"
   }
  },
  "SWWP": {
@@ -308,7 +347,7 @@
   ],
   "default": {
    "line": "MEN",
-   "colour": "OAT"
+   "colour": "GRM"
   }
  },
  "SWMA": {
@@ -318,6 +357,45 @@
    279,
    285,
    252
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "WHT"
+  }
+ },
+ "SPRI": {
+  "fb_photo": 85,
+  "box": [
+   518,
+   278,
+   164,
+   255
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "SAG"
+  }
+ },
+ "SWWB": {
+  "fb_photo": 86,
+  "box": [
+   458,
+   300,
+   285,
+   210
+  ],
+  "default": {
+   "line": "MEN",
+   "colour": "OAT"
+  }
+ },
+ "SEKR": {
+  "fb_photo": 87,
+  "box": [
+   508,
+   278,
+   184,
+   255
   ],
   "default": {
    "line": "UNI",
@@ -389,6 +467,32 @@
    "colour": "OAT"
   }
  },
+ "RENO": {
+  "fb_photo": 94,
+  "box": [
+   458,
+   322,
+   285,
+   167
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "STO"
+  }
+ },
+ "RATE": {
+  "fb_photo": 95,
+  "box": [
+   458,
+   320,
+   285,
+   171
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "OLI"
+  }
+ },
  "OLIF": {
   "fb_photo": 96,
   "box": [
@@ -398,8 +502,8 @@
    255
   ],
   "default": {
-   "line": "UNI",
-   "colour": "STO"
+   "line": "MEN",
+   "colour": "GRM"
   }
  },
  "POFA": {
@@ -412,7 +516,7 @@
   ],
   "default": {
    "line": "UNI",
-   "colour": "OLI"
+   "colour": "WHT"
   }
  },
  "NYLK": {
@@ -424,8 +528,8 @@
    145
   ],
   "default": {
-   "line": "MEN",
-   "colour": "GRM"
+   "line": "UNI",
+   "colour": "SAG"
   }
  },
  "NAGA": {
@@ -437,8 +541,8 @@
    255
   ],
   "default": {
-   "line": "UNI",
-   "colour": "WHT"
+   "line": "MEN",
+   "colour": "OAT"
   }
  },
  "MISK": {
@@ -451,7 +555,7 @@
   ],
   "default": {
    "line": "UNI",
-   "colour": "SAG"
+   "colour": "STO"
   }
  },
  "MEER": {
@@ -463,8 +567,8 @@
    255
   ],
   "default": {
-   "line": "MEN",
-   "colour": "OAT"
+   "line": "UNI",
+   "colour": "OLI"
   }
  },
  "LEWY": {
@@ -476,8 +580,8 @@
    246
   ],
   "default": {
-   "line": "UNI",
-   "colour": "STO"
+   "line": "MEN",
+   "colour": "GRM"
   }
  },
  "LUSK": {
@@ -490,7 +594,7 @@
   ],
   "default": {
    "line": "UNI",
-   "colour": "OLI"
+   "colour": "WHT"
   }
  },
  "LEEU": {
@@ -502,8 +606,8 @@
    255
   ],
   "default": {
-   "line": "MEN",
-   "colour": "GRM"
+   "line": "UNI",
+   "colour": "SAG"
   }
  },
  "KOED": {
@@ -515,8 +619,8 @@
    255
   ],
   "default": {
-   "line": "UNI",
-   "colour": "WHT"
+   "line": "MEN",
+   "colour": "OAT"
   }
  },
  "JAKK": {
@@ -529,7 +633,20 @@
   ],
   "default": {
    "line": "UNI",
-   "colour": "SAG"
+   "colour": "STO"
+  }
+ },
+ "HIEN": {
+  "fb_photo": 113,
+  "box": [
+   458,
+   300,
+   285,
+   210
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "OLI"
   }
  },
  "IETE": {
@@ -542,7 +659,7 @@
   ],
   "default": {
    "line": "MEN",
-   "colour": "OAT"
+   "colour": "GRM"
   }
  },
  "HOEP": {
@@ -555,7 +672,7 @@
   ],
   "default": {
    "line": "UNI",
-   "colour": "STO"
+   "colour": "WHT"
   }
  },
  "GEMS": {
@@ -568,7 +685,7 @@
   ],
   "default": {
    "line": "UNI",
-   "colour": "OLI"
+   "colour": "SAG"
   }
  },
  "GBNH": {
@@ -581,7 +698,7 @@
   ],
   "default": {
    "line": "MEN",
-   "colour": "GRM"
+   "colour": "OAT"
   }
  },
  "DASS": {
@@ -594,7 +711,7 @@
   ],
   "default": {
    "line": "UNI",
-   "colour": "WHT"
+   "colour": "STO"
   }
  },
  "ERDV": {
@@ -607,7 +724,7 @@
   ],
   "default": {
    "line": "UNI",
-   "colour": "SAG"
+   "colour": "OLI"
   }
  },
  "ELAN": {
@@ -620,7 +737,7 @@
   ],
   "default": {
    "line": "MEN",
-   "colour": "OAT"
+   "colour": "GRM"
   }
  },
  "KLIP": {
@@ -633,7 +750,7 @@
   ],
   "default": {
    "line": "UNI",
-   "colour": "STO"
+   "colour": "WHT"
   }
  },
  "BRUI": {
@@ -646,7 +763,7 @@
   ],
   "default": {
    "line": "UNI",
-   "colour": "OLI"
+   "colour": "SAG"
   }
  },
  "VLVA": {
@@ -659,7 +776,33 @@
   ],
   "default": {
    "line": "MEN",
-   "colour": "GRM"
+   "colour": "OAT"
+  }
+ },
+ "BROM": {
+  "fb_photo": 126,
+  "box": [
+   506,
+   278,
+   188,
+   255
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "STO"
+  }
+ },
+ "BOBB": {
+  "fb_photo": 130,
+  "box": [
+   517,
+   278,
+   166,
+   255
+  ],
+  "default": {
+   "line": "UNI",
+   "colour": "OLI"
   }
  },
  "GEOO": {
@@ -668,6 +811,19 @@
    530,
    278,
    141,
+   255
+  ],
+  "default": {
+   "line": "MEN",
+   "colour": "GRM"
+  }
+ },
+ "BLOA": {
+  "fb_photo": 134,
+  "box": [
+   473,
+   278,
+   255,
    255
   ],
   "default": {
@@ -688,6 +844,19 @@
    "colour": "SAG"
   }
  },
+ "AARD": {
+  "fb_photo": 138,
+  "box": [
+   458,
+   279,
+   285,
+   252
+  ],
+  "default": {
+   "line": "MEN",
+   "colour": "OAT"
+  }
+ },
  "BAGE": {
   "fb_photo": 139,
   "box": [
@@ -697,8 +866,8 @@
    255
   ],
   "default": {
-   "line": "MEN",
-   "colour": "OAT"
+   "line": "UNI",
+   "colour": "STO"
   }
  },
  "BAKO": {
@@ -711,7 +880,7 @@
   ],
   "default": {
    "line": "UNI",
-   "colour": "STO"
+   "colour": "OLI"
   }
  }
 }

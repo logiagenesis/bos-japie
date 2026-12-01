@@ -27,9 +27,9 @@
   const lineColours = (code) => [...new Map(active()[0].options.filter((o) => o.line === code).map((o) => [o.colour, o.colourName])).entries()];
   const dotsHtml = (codes, max) => codes.slice(0, max).map((c) => `<i class="dot" style="background:${SWATCH[c] || "#ccc"}"></i>`).join("") + (codes.length > max ? `<em>+${codes.length - max}</em>` : "");
   // photo for a card / option: exact colour if photographed, otherwise the design's first verified photo
-  const photoFor = (d, o) => (o && o.images.length ? o.images[0] : o && o.preview ? o.preview : d.mockup ? d.mockup.image : d.photos[0].src);
+  const photoFor = (d, o) => (o ? o.image : d.mockup.image.replace(/\.jpg$/, "-sm.jpg"));
 
-  // Digital mock-ups: blank shirt in the chosen colour + the owner's artwork, multiplied like ink on fabric.
+  // Previews: blank shirt in the chosen colour + the owner's artwork, multiplied like ink on fabric.
   const loadImg = (src) => new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = src; });
   const mockCache = {};
   function mockupURL(d, colour) {
@@ -69,13 +69,11 @@
     if (!list.length) { $("grid").innerHTML = `<p class="empty">No designs match "${esc(q)}".</p>`; return; }
     $("grid").innerHTML = list.map((d, i) => {
       const o = optsFor(d, fit);
-      const prices = [...new Set(o.map((x) => lines[x.line].price))];
-      const cols = [...new Set(o.map((x) => x.colour))];
-      const exact = o.find((x) => x.images.length);
-      const img = exact ? exact.images[0] : d.mockup ? d.mockup.image : d.photos[0].src;
-      return `<a class="card" href="t-shirts/${d.slug}.html" data-c="${d.code}"><div class="ph"><img ${i > 3 ? 'loading="lazy"' : ""} decoding="async" width="520" height="520" src="${esc(sm(img))}" alt="${esc(d.name)} T-shirt"></div>
-        <h3>${esc(d.name)}</h3><p class="sub">${esc(d.subject)}</p>
-        <div class="meta"><span class="pr">${prices.length > 1 ? "From " : ""}${R(Math.min(...prices))}</span><span class="dots" aria-label="${cols.length} colours">${dotsHtml(cols, 5)}</span></div></a>`;
+      const prices = [...new Set(o.map((x) => lines[x.line].price))].sort((x, y) => x - y);
+      const def = o.find((x) => x.line === d.mockup.line && x.colour === d.mockup.colour) || o[0];
+      const priceTxt = prices.length > 1 ? `${R(prices[0])} – ${R(prices[prices.length - 1])}` : R(prices[0]);
+      return `<a class="card" href="t-shirts/${d.slug}.html" data-c="${d.code}"><div class="ph"><img ${i > 3 ? 'loading="lazy"' : ""} decoding="async" width="520" height="520" src="${esc(def.image)}" alt="${esc(d.name)} T-shirt"></div>
+        <h3>${esc(d.name)}</h3><p class="sub">${esc(d.subject)}</p><p class="pr">${priceTxt}</p></a>`;
     }).join("");
     $("grid").querySelectorAll(".card").forEach((b) => (b.onclick = (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); open(b.dataset.c, b); }));
     track("view_item_list", { item_list_name: $("shopTitle").textContent, items: list.slice(0, 20).map((d) => ({ item_id: d.code, item_name: d.name })) });
@@ -83,57 +81,24 @@
 
   const opt = () => cur.options.find((o) => o.line === sel.line && o.colour === sel.colour);
 
-  // Which picture to show for an option, and what to say about it.
-  function mediaFor(o) {
-    if (cur.mockup) {
-      const isDefault = o.colour === cur.mockup.colour;
-      return { imgs: [cur.mockup.image], mock: !isDefault, mockup: true,
-        note: `Digital mock-up: this is Bos-Japie's own ${cur.name} artwork shown on a blank ${o.colourName} shirt. It is not a photo; print size and placement on your shirt may differ slightly.` };
-    }
-    const p = cur.photos[0];
-    if (o.images.length) return { imgs: o.images, note: "" };
-    if (o.preview) return { imgs: [o.preview], preview: true,
-      note: `Colour preview: ${o.colourName} is shown digitally, made from our photo of the ${p.colourName} shirt. The print and shirt are the same; real fabric colour can look slightly different.` };
-    return { imgs: cur.photos.map((x) => x.src),
-      note: `Photo shows the ${lines[p.line].name} ${p.colourName} shirt. Yours will be ${lines[o.line].name} ${o.colourName} with the same print.` };
-  }
-
+  // Every shirt is printed to order: the picture is always a preview of the owner's artwork on a blank shirt
+  // in the chosen colour. Small version shows instantly; the full-size one is drawn in the browser.
   function showImages(o) {
-    const m = mediaFor(o);
     const main = $("pMain");
-    if (m.mockup) {
-      const chip = `<span class="chosen"><i style="background:${SWATCH[o.colour]}"></i>Digital mock-up</span>`;
-      $("pThumbs").innerHTML = ""; $("pPhotoNote").textContent = m.note;
-      if (!m.mock) { main.innerHTML = `<img src="${esc(cur.mockup.image)}" alt="${esc(cur.name)} T-shirt in ${esc(o.colourName)}" width="1200" height="1200">` + chip; return; }
-      main.classList.add("loading");
-      mockupURL(cur, o.colour).then((url) => {
-        if (sel.colour !== o.colour) return;
-        main.innerHTML = `<img src="${url}" alt="${esc(cur.name)} T-shirt in ${esc(o.colourName)}" width="1200" height="1200">` + chip;
-      }).catch(() => { main.innerHTML = `<img src="${esc(cur.mockup.image)}" alt="" width="1200" height="1200">`; })
-        .finally(() => main.classList.remove("loading"));
-      return;
-    }
-    const set = (src) => {
-      const big = new Image();
-      big.src = src;
-      const done = () => {
-        main.innerHTML = `<img src="${esc(src)}" alt="${esc(cur.name)} T-shirt in ${esc(o.colourName)}" width="1200" height="1200">` +
-          (m.preview ? `<span class="chosen"><i style="background:${SWATCH[o.colour]}"></i>Colour preview</span>` : "");
-      };
-      // show the small version immediately, swap to the big one when it has loaded
-      if (!big.complete) main.innerHTML = `<img src="${esc(sm(src))}" alt="" width="1200" height="1200">`;
-      if (big.complete) done(); else big.onload = () => { if (sel.colour === o.colour && sel.line === o.line) done(); };
-    };
-    set(m.imgs[0]);
-    $("pThumbs").innerHTML = m.imgs.length > 1 ? m.imgs.map((s, i) => `<button class="${i ? "" : "on"}" data-s="${esc(s)}" aria-label="Photo ${i + 1}"><img src="${esc(sm(s))}" alt=""></button>`).join("") : "";
-    $("pThumbs").querySelectorAll("button").forEach((b) => (b.onclick = () => { set(b.dataset.s); $("pThumbs").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); }));
-    $("pPhotoNote").textContent = m.note;
+    const alt = `${cur.name} T-shirt in ${o.colourName}`;
+    main.innerHTML = `<img src="${esc(o.image)}" alt="${esc(alt)}" width="1200" height="1200">`;
+    $("pThumbs").innerHTML = "";
+    $("pPhotoNote").textContent = `Printed to order. This is a preview of the ${cur.name} print on a ${lines[o.line].name} ${o.colourName} shirt; the real print may differ slightly in size and position.`;
+    mockupURL(cur, o.colour).then((url) => {
+      if (sel.colour !== o.colour || sel.line !== o.line) return;
+      main.innerHTML = `<img src="${url}" alt="${esc(alt)}" width="1200" height="1200">`;
+    }).catch(() => {});
   }
 
-  // warm the browser cache with the small pictures of every colour in this fit, so switching is instant
+  // warm the cache with the small pictures of every colour in this fit, so switching is instant
   function preloadFit() {
-    if (cur.mockup) { loadImg(cur.mockup.art).catch(() => {}); return; }
-    cur.options.filter((o) => o.line === sel.line).forEach((o) => { const m = mediaFor(o); const i = new Image(); i.src = sm(m.imgs[0]); });
+    loadImg(cur.mockup.art).catch(() => {});
+    cur.options.filter((o) => o.line === sel.line).forEach((o) => { const i = new Image(); i.src = o.image; });
   }
 
   function renderProduct() {
@@ -172,7 +137,7 @@
     lastFocus = from || null;
     cur = catalog.designs.find((d) => d.code === code);
     const pool = optsFor(cur, fit);
-    const start = (cur.mockup && pool.find((o) => o.line === cur.mockup.line && o.colour === cur.mockup.colour)) || pool.find((o) => o.images.length) || pool[0];
+    const start = pool.find((o) => o.line === cur.mockup.line && o.colour === cur.mockup.colour) || pool[0];
     sel = { line: start.line, colour: start.colour, size: null };
     $("pName").textContent = cur.name; $("pSubject").textContent = cur.subject;
     $("pQty").value = 1;
@@ -188,7 +153,7 @@
     const sku = `${o.colour}-${cur.code}-${o.line}-${sel.size.replace("/", "-")}`;
     const cart = loadCart(); const f = cart.find((l) => l.sku === sku);
     if (f) f.qty = Math.min(50, f.qty + n);
-    else cart.push({ sku, qty: n, name: cur.name, detail: `${L.name} · ${o.colourName} · ${sel.size}`, price: L.price, img: sm(photoFor(cur, o)) });
+    else cart.push({ sku, qty: n, name: cur.name, detail: `${L.name} · ${o.colourName} · ${sel.size}`, price: L.price, img: photoFor(cur, o) });
     saveCart(cart); $("productDlg").close(); openCart();
     track("add_to_cart", { value: L.price * n / 100, items: [{ item_id: sku, item_name: cur.name, item_variant: `${L.name} ${o.colourName} ${sel.size}`, price: L.price / 100, quantity: n }] });
   }
