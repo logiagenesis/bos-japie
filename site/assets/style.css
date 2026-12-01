@@ -519,3 +519,4 @@ body::before{content:"";position:fixed;top:0;right:0;z-index:-1;width:min(68vw,1
   background:url(../img/brand/buffalo.webp) right top/contain no-repeat;opacity:.1;pointer-events:none}
 @media (max-width:700px){body::before{width:110vw;opacity:.07}}
 @media print{body::before{display:none}}
+.sec-links{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}
