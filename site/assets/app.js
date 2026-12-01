@@ -20,6 +20,7 @@
   const count = () => { const n = loadCart().reduce((s, l) => s + l.qty, 0); $("cartCount").textContent = n; $("cartCount").hidden = !n; };
 
   const active = () => catalog.designs.filter((d) => d.active);
+  const track = (n, p) => { try { window.bjTrack && window.bjTrack(n, p); } catch (e) {} };
   const optsFor = (d, f) => d.options.filter((o) => f === "ALL" || o.line === f);
   const sm = (src) => src.replace(/\.jpg$/, "-sm.jpg");
   const article = (w) => (/^[aeiou]/i.test(w) ? "an" : "a");
@@ -72,11 +73,12 @@
       const cols = [...new Set(o.map((x) => x.colour))];
       const exact = o.find((x) => x.images.length);
       const img = exact ? exact.images[0] : d.mockup ? d.mockup.image : d.photos[0].src;
-      return `<button class="card" data-c="${d.code}"><div class="ph"><img ${i > 3 ? 'loading="lazy"' : ""} decoding="async" width="520" height="520" src="${esc(sm(img))}" alt="${esc(d.name)} T-shirt"></div>
+      return `<a class="card" href="t-shirts/${d.slug}.html" data-c="${d.code}"><div class="ph"><img ${i > 3 ? 'loading="lazy"' : ""} decoding="async" width="520" height="520" src="${esc(sm(img))}" alt="${esc(d.name)} T-shirt"></div>
         <h3>${esc(d.name)}</h3><p class="sub">${esc(d.subject)}</p>
-        <div class="meta"><span class="pr">${prices.length > 1 ? "From " : ""}${R(Math.min(...prices))}</span><span class="dots" aria-label="${cols.length} colours">${dotsHtml(cols, 5)}</span></div></button>`;
+        <div class="meta"><span class="pr">${prices.length > 1 ? "From " : ""}${R(Math.min(...prices))}</span><span class="dots" aria-label="${cols.length} colours">${dotsHtml(cols, 5)}</span></div></a>`;
     }).join("");
-    $("grid").querySelectorAll(".card").forEach((b) => (b.onclick = () => open(b.dataset.c, b)));
+    $("grid").querySelectorAll(".card").forEach((b) => (b.onclick = (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); open(b.dataset.c, b); }));
+    track("view_item_list", { item_list_name: $("shopTitle").textContent, items: list.slice(0, 20).map((d) => ({ item_id: d.code, item_name: d.name })) });
   }
 
   const opt = () => cur.options.find((o) => o.line === sel.line && o.colour === sel.colour);
@@ -176,6 +178,7 @@
     $("pQty").value = 1;
     renderProduct();
     $("productDlg").showModal();
+    track("view_item", { value: lines[sel.line].price / 100, items: [{ item_id: cur.code, item_name: cur.name, item_category: cur.subject }] });
     $("productDlg").scrollTop = 0;
   }
 
@@ -187,6 +190,7 @@
     if (f) f.qty = Math.min(50, f.qty + n);
     else cart.push({ sku, qty: n, name: cur.name, detail: `${L.name} · ${o.colourName} · ${sel.size}`, price: L.price, img: sm(photoFor(cur, o)) });
     saveCart(cart); $("productDlg").close(); openCart();
+    track("add_to_cart", { value: L.price * n / 100, items: [{ item_id: sku, item_name: cur.name, item_variant: `${L.name} ${o.colourName} ${sel.size}`, price: L.price / 100, quantity: n }] });
   }
 
   const totals = (c) => { const sub = c.reduce((s, l) => s + l.price * l.qty, 0); const del = !sub ? 0 : (settings.freeDeliveryFrom && sub >= settings.freeDeliveryFrom ? 0 : settings.deliveryFee); return { sub, del, tot: sub + del }; };
@@ -199,7 +203,8 @@
     $("cartTotals").innerHTML = c.length ? `<div><span>Subtotal</span><span>${R(t.sub)}</span></div><div><span>Delivery</span><span>${t.del ? R(t.del) : "Free"}</span></div><div class="grand"><span>Total</span><span>${R(t.tot)}</span></div>` : "";
     $("checkoutForm").style.display = c.length ? "" : "none";
   }
-  function openCart() { renderCart(); $("checkoutErr").textContent = ""; $("cartDlg").showModal(); }
+  function openCart() { renderCart(); $("checkoutErr").textContent = ""; $("cartDlg").showModal();
+    const c = loadCart(); if (c.length) track("view_cart", { value: totals(c).tot / 100 }); }
 
   async function checkout(e) {
     e.preventDefault();
@@ -207,10 +212,14 @@
     const fd = new FormData($("checkoutForm"));
     const customer = Object.fromEntries(["name", "email", "phone", "address", "suburb", "city", "postcode", "notes"].map((k) => [k, String(fd.get(k) || "").trim()]));
     $("payBtn").disabled = true; $("payBtn").textContent = "Connecting to payment…"; $("checkoutErr").textContent = "";
+    const t0 = totals(c);
+    const gaItems = c.map((l) => ({ item_id: l.sku, item_name: l.name, item_variant: l.detail, price: l.price / 100, quantity: l.qty }));
+    track("begin_checkout", { value: t0.tot / 100, items: gaItems });
     try {
       const res = await fetch("api/checkout.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items: c.map((l) => ({ sku: l.sku, qty: l.qty })), customer }) });
       const d = await res.json().catch(() => ({}));
       if (!res.ok || !d.redirectUrl) throw new Error(d.error || "Payment could not be started. Please try again or WhatsApp us on 063 147 8128.");
+      try { localStorage.setItem("bj_last_order", JSON.stringify({ id: d.orderId || "", value: t0.tot / 100, shipping: t0.del / 100, items: gaItems })); } catch (e) {}
       location.href = d.redirectUrl;
     } catch (err) { $("checkoutErr").textContent = err.message; $("payBtn").disabled = false; $("payBtn").textContent = "Pay securely with card"; }
   }
@@ -236,6 +245,9 @@
     $("cartClose").onclick = () => $("cartDlg").close();
     backdropClose($("productDlg")); backdropClose($("cartDlg"));
     $("checkoutForm").onsubmit = checkout;
+    // deep link from the design pages: ./?d=CODE opens that design
+    const want = new URLSearchParams(location.search).get("d");
+    if (want && catalog.designs.some((d) => d.code === want && d.active)) open(want);
   }
   init();
 })();

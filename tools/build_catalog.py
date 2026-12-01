@@ -30,6 +30,13 @@ SIZE_ORDER = ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL",
               "1/2", "3/4", "5/6", "7/8", "9/10", "11/12", "13/14"]
 
 
+import re, unicodedata
+def slugify(*parts):
+    t = "-".join(parts)
+    t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
 def main():
     audit = json.loads((ROOT / "source/image-audit.json").read_text(encoding="utf-8"))
     verified = {}
@@ -130,7 +137,8 @@ def main():
                 pv = f"img/products/preview/{d['code']}-{o['colour']}.jpg"
                 if (ROOT / "site" / pv).exists():
                     o["preview"] = pv
-        entry = {"code": d["code"], "name": d["name"], "subject": d["subject"],
+        entry = {"code": d["code"], "slug": slugify(*( [d["subject"]] if d["name"].lower() in d["subject"].lower() else [d["name"], d["subject"]] ), "t-shirt"),
+                 "name": d["name"], "subject": d["subject"],
                  "active": d["active"], "photos": photos, "options": opts}
         if d["code"] in mockups:
             mk = mockups[d["code"]]

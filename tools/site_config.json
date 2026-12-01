@@ -1,0 +1,22 @@
+{
+  "_help": "Edit this file, then run: python3 tools/build_all.py   (see README > SEO & tracking)",
+  "site_url": "https://bos-japie.co.za",
+  "preview": true,
+  "ga4_measurement_id": "",
+  "google_ads_id": "",
+  "google_ads_purchase_label": "",
+  "google_site_verification": "",
+  "facebook_page": "https://www.facebook.com/bosjapie",
+  "instagram": "https://www.instagram.com/bos.japie",
+  "tiktok": "https://www.tiktok.com/@bos_japie",
+  "business": {
+    "name": "Bos-Japie",
+    "phone": "+27631478128",
+    "email": "info@bos-japie.co.za",
+    "street": "710 Lobelia St, Moreleta Park",
+    "city": "Pretoria",
+    "postcode": "0044",
+    "region": "Gauteng",
+    "country": "ZA"
+  }
+}

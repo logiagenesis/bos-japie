@@ -41,7 +41,7 @@ HEADER = """<header class="top">
 FOOTER = """<footer class="foot">
   <div class="foot-brand"><img src="img/brand/logo-sm.png" alt="" width="40" height="39" loading="lazy"><span>Bos-Japie</span></div>
   <p><a href="tel:+27631478128">063 147 8128</a><br><a href="mailto:info@bos-japie.co.za">info@bos-japie.co.za</a><br><a href="https://wa.me/27631478128">WhatsApp us</a> · <a href="https://www.facebook.com/bosjapie">Facebook</a></p>
-  <p class="foot-links"><a href="options.html">Fits, colours &amp; sizes</a><a href="delivery.html">Delivery</a><a href="returns.html">Returns &amp; exchanges</a><a href="terms.html">Terms of sale</a><a href="privacy.html">Privacy</a></p>
+  <p class="foot-links"><a href="options.html">Fits, colours &amp; sizes</a><a href="delivery.html">Delivery</a><a href="returns.html">Returns &amp; exchanges</a><a href="terms.html">Terms of sale</a><a href="privacy.html">Privacy &amp; cookies</a><a href="privacy.html#cookies" onclick="if(window.bjCookieSettings){bjCookieSettings();return false}">Cookie settings</a></p>
 </footer>"""
 
 SHELL = HEAD + NOTE_BAR + "\n" + HEADER + """

@@ -93,7 +93,7 @@ h1{font-size:clamp(2.5rem,11vw,4.6rem);line-height:.98}
 .search input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:16px;color:var(--ink)}
 
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem .7rem}
-.card{display:block;padding:0;border:0;background:none;text-align:left}
+.card{display:block;padding:0;border:0;background:none;text-align:left;text-decoration:none;color:inherit}
 .card .ph{background:var(--paper);border-radius:var(--r);overflow:hidden;aspect-ratio:1;outline:1px solid var(--line);outline-offset:-1px}
 .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
 .card h3{font-size:1.12rem;line-height:1.15;margin:.6rem 0 .1rem}
@@ -257,3 +257,31 @@ h1{font-size:clamp(2.5rem,11vw,4.6rem);line-height:.98}
   .clist ul{grid-template-columns:1fr 1fr}
   .foot-links{flex-direction:column}
 }
+
+/* design pages (t-shirts/*.html) */
+.page-wide{max-width:1180px}
+.crumbs{font-size:.88rem;color:var(--muted);margin-bottom:1rem}
+.crumbs a{color:var(--olive);font-weight:600}
+.prod{display:grid;gap:1.2rem}
+.prod-img{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.prod-img img{width:100%;height:auto;aspect-ratio:1}
+.prod-img figcaption{padding:.6rem .9rem;font-size:.82rem;color:var(--muted);background:var(--white)}
+.prod-info h1{margin:.1rem 0 .3rem}
+.fitlist{list-style:none;padding:0}
+.fitlist li{padding:.6rem 0;border-top:1px solid var(--line);font-size:.95rem}
+.related{margin-top:2.5rem}
+.rel-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.rel{display:block;text-decoration:none;color:var(--ink);font-weight:600}
+.rel img{width:100%;height:auto;aspect-ratio:1;border-radius:var(--r);border:1px solid var(--line);background:var(--paper)}
+.rel span{display:block;margin-top:.4rem;font-family:var(--serif);font-size:1.1rem;font-weight:500}
+@media (min-width:700px){.prod{grid-template-columns:1.1fr 1fr;align-items:start;gap:2.5rem}.rel-grid{grid-template-columns:repeat(4,1fr)}}
+
+/* cookie bar */
+.cookie-bar{position:fixed;left:.6rem;right:.6rem;bottom:calc(.6rem + env(safe-area-inset-bottom));z-index:50;display:grid;gap:.7rem;padding:1rem;border-radius:16px;background:var(--ink);color:var(--paper);box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:.92rem}
+.cookie-bar p{margin:0}
+.cookie-bar a{color:var(--paper);text-decoration:underline}
+.cookie-btns{display:flex;gap:.5rem}
+.cookie-btns .btn{flex:1}
+.cookie-bar .btn-line{color:var(--paper);border-color:var(--paper)}
+.cookie-bar .btn-ink{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+@media (min-width:700px){.cookie-bar{left:auto;right:1.2rem;bottom:1.2rem;max-width:420px}}
