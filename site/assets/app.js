@@ -86,15 +86,50 @@
 
   // Every shirt is printed to order: the picture is always a preview of the owner's artwork on a blank shirt
   // in the chosen colour. Small version shows instantly; the full-size one is drawn in the browser.
+  // Product picture with click-to-zoom: hover shows a magnifier, click zooms in at that spot
+  // (the picture follows the mouse while zoomed), click again zooms out.
+  const ZOOM_ICON = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m15.5 15.5 5 5M7.5 10.5h6"/><path class="zi-v" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M10.5 7.5v6"/></svg>`;
+  function setMain(src, alt) {
+    const main = $("pMain");
+    const wasZoomed = main.classList.contains("zoomed");
+    const origin = main.querySelector("img") ? main.querySelector("img").style.transformOrigin : "";
+    main.innerHTML = `<img src="${esc(src)}" alt="${esc(alt)}" width="1200" height="1200"><button type="button" class="zoom-btn" aria-label="Zoom in" aria-pressed="false">${ZOOM_ICON}</button>`;
+    if (wasZoomed) { main.querySelector("img").style.transformOrigin = origin; setZoom(true); }
+  }
+  function setZoom(on) {
+    const main = $("pMain"), b = main.querySelector(".zoom-btn");
+    main.classList.toggle("zoomed", on);
+    if (b) { b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", on ? "Zoom out" : "Zoom in"); }
+  }
+  function zoomAt(e) {
+    const main = $("pMain"), img = main.querySelector("img"); if (!img) return;
+    const r = main.getBoundingClientRect();
+    const x = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
+    const y = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100));
+    img.style.transformOrigin = `${x}% ${y}%`;
+  }
+  function initZoom() {
+    const main = $("pMain");
+    main.addEventListener("click", (e) => {
+      const on = !main.classList.contains("zoomed");
+      const btn = e.target.closest(".zoom-btn");
+      const img = main.querySelector("img");
+      if (on && img) { if (btn || !e.clientX) img.style.transformOrigin = "50% 50%"; else zoomAt(e); }
+      setZoom(on);
+    });
+    main.addEventListener("mousemove", (e) => { if (main.classList.contains("zoomed")) zoomAt(e); });
+    $("productDlg").addEventListener("close", () => setZoom(false));
+  }
+
   function showImages(o) {
     const main = $("pMain");
     const alt = `${cur.name} T-shirt in ${o.colourName}`;
-    main.innerHTML = `<img src="${esc(o.image)}" alt="${esc(alt)}" width="1200" height="1200">`;
+    setMain(o.image, alt);
     $("pThumbs").innerHTML = "";
     $("pPhotoNote").textContent = `Printed to order. This is a preview of the ${cur.name} print on a ${lines[o.line].name} ${o.colourName} shirt; the real print may differ slightly in size and position.`;
     mockupURL(cur, o.line, o.colour).then((url) => {
       if (sel.colour !== o.colour || sel.line !== o.line) return;
-      main.innerHTML = `<img src="${url}" alt="${esc(alt)}" width="1200" height="1200">`;
+      setMain(url, alt);
     }).catch(() => {});
   }
 
@@ -226,6 +261,7 @@
     $("qPlus").onclick = () => { $("pQty").value = Math.min(50, qty() + 1); renderProduct(); };
     $("pQty").oninput = () => { $("bbPrice").textContent = R(lines[sel.line].price * qty()); };
     $("pClose").onclick = () => $("productDlg").close();
+    initZoom();
     $("productDlg").addEventListener("close", () => lastFocus && lastFocus.focus({ preventScroll: true }));
     $("cartBtn").onclick = openCart;
     $("cartClose").onclick = () => $("cartDlg").close();
