@@ -27,8 +27,8 @@ MELANGE = {'GGM', 'GRM', 'MIL', 'OAT', 'RBM'}
 # print area per fit on the 1200px picture: centre x, top y, max width, max height
 PRINT = {'MEN': (600, 285, 330, 360), 'UNI': (600, 285, 330, 360),
          'FEM': (600, 285, 290, 330), 'KID': (600, 285, 320, 350)}
-# shoulder lettering: centre x, centre y, cap height px, angle (deg, anticlockwise)
-LOGO = {'MEN': (752, 222, 15, 28), 'UNI': (752, 222, 15, 28), 'FEM': (742, 222, 14, 28), 'KID': (752, 222, 15, 28)}
+# collar lettering (next to the neck rib, wearer's left, as on their real shirts): centre x, centre y, cap height px, angle (deg, anticlockwise)
+LOGO = {"MEN": (742, 152, 10, 42), "UNI": (742, 152, 10, 42), "FEM": (734, 152, 9, 42), "KID": (742, 152, 10, 42)}
 FONT = os.path.join(HERE, 'bases', 'PermanentMarker.ttf')
 
 
